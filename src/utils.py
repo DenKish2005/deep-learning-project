@@ -296,14 +296,19 @@ def json_sha256(value) -> str:
 
 def config_hash(cfg: dict) -> str:
     """Fingerprint resolved settings, including synthetic overrides and data identities."""
-    _validate_tree(cfg, _SCHEMA)
+    version = 2 if isinstance(cfg, dict) and cfg.get('schema_version') == 2 else 1
+    if version == 2:
+        from src.config_v2 import validate_v2_config
+
+        validate_v2_config(cfg)
+    else:
+        _validate_tree(cfg, _SCHEMA)
     dataset = cfg['dataset']
     if dataset['split_sha256'] is None or dataset['normalization_sha256'] is None:
         raise ConfigError('config identity requires resolved split and normalization hashes')
     settings = {key: value for key, value in cfg.items() if key not in ('dataset', 'output')}
     settings['dataset'] = {key: value for key, value in dataset.items()
                            if key not in ('root', 'split_path', 'normalization_path')}
-    version = 2 if cfg.get('schema_version') == 2 else 1
     return json_sha256({'kind': f'csci494-config-v{version}', 'settings': settings})
 
 
