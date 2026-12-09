@@ -48,7 +48,7 @@
     },
     {
       "path": "docs/v2/IMPLEMENTATION_CHECKLIST.md",
-      "sha256": "aa1132a5a24766b9ceabca19e2ee1a4c0ddde43f6f739ded73fd4397f14903d1",
+      "sha256": "54e3d3b27cc35e88c3af266c9df2562cfdab182df7b4af99a61c85a0be20f297",
       "hash_format": "text-lf"
     },
     {
@@ -58,12 +58,12 @@
     },
     {
       "path": "docs/v2/REPRODUCIBILITY.md",
-      "sha256": "685073daf353243dc2ab16bc8daa0011e47854921d1e6530207310d7921f020d",
+      "sha256": "288b4c71d8ec5ae5d527934c3c363d1916d5a13b06cc39ef9fe9d87c7ce02cd7",
       "hash_format": "text-lf"
     },
     {
       "path": "docs/v2/VERIFICATION.md",
-      "sha256": "b1ab0f7b77b1af2a612328287be0e67fee2b27e671c4fc0e9f457d8dd38943fe",
+      "sha256": "d79843a536e1e9945a63612100eff4dcd84b74eb5bb23896503fd0b07319fe4a",
       "hash_format": "text-lf"
     },
     {
@@ -163,7 +163,7 @@
     },
     {
       "path": "report/core_v2/README.md",
-      "sha256": "7ca01d13f73556020710b8961830d56b9d81fd7389a7a518206197e503ef62b9",
+      "sha256": "b5a4f7d76268850f8a29a6046876fc56949c3fe22610ade0c5cbe16281f5a869",
       "hash_format": "text-lf"
     },
     {
@@ -207,6 +207,16 @@
       "hash_format": "file-bytes"
     },
     {
+      "path": "report/core_v2/tables/f03_v1_clean_gap_by_seed.csv",
+      "sha256": "b8e7a6b62616de440c53b32f6c204b5c6753cd52a01896fd860c3cdc8b0cf032",
+      "hash_format": "file-bytes"
+    },
+    {
+      "path": "report/core_v2/tables/f03_v1_clean_gap_summary.csv",
+      "sha256": "4680084b10fc64d677ee18698366fc07af50e9840d0b6b081837df4cb0979176",
+      "hash_format": "file-bytes"
+    },
+    {
       "path": "report/core_v2/tables/pilot_budget.csv",
       "sha256": "7b7ae2afacb3b71c1e10cb54a06c0604d201534af20f825391c5628a1ad8d307",
       "hash_format": "file-bytes"
@@ -223,7 +233,7 @@
     },
     {
       "path": "scripts/aggregate_v2.py",
-      "sha256": "e72ee42132b2aec35fc082533eb9ee7386d4e9b9789741ad6d7e0e38d8b73bab",
+      "sha256": "49b1be8deff25712de5ae9c35013e26392e3f426cb58a9500dba06e87176c0d0",
       "hash_format": "text-lf"
     },
     {
@@ -333,7 +343,7 @@
     },
     {
       "path": "tests/test_evaluate_v2.py",
-      "sha256": "6c270068b6b5c96712f8dc63c1dd5f660616e55f3379381b792a24ba75c60485",
+      "sha256": "7f7520f81caed1167af79a7e6fb8fe13349c963fbebb3d31838336b1ccb89c0e",
       "hash_format": "text-lf"
     },
     {

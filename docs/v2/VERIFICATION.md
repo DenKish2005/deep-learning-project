@@ -35,6 +35,8 @@ git diff --check
 
 После расширения проверки завершённых прогонов команда `python -m pytest -q tests/test_train_v2.py tests/test_checkpoints.py tests/test_package_v2.py tests/test_evaluate_v2.py` дала 18 passed. Синтетическая 100-эпоховая история проверила 35 200 обновлений, исключение noise из LOCO-N и выбор более ранней эпохи при равных accuracy и loss. Восемь восстановленных пилотов повторно прошли `--verify-only`: по 45 000 train, 5 000 validation и 352 обновления. Вычисленный LR проверен против PyTorch CosineAnnealingLR на всех 100 шагах.
 
+После добавления сравнительных таблиц F-03 команда `python -m pytest -q tests/test_evaluate_v2.py tests/test_evaluation.py tests/test_metrics.py` дала 82 passed. Загрузчик исторических CSV вывел предупреждения о будущем удалении параметра Pandas `float_precision`. Режим `--historical-f03` воспроизвёл все три опубликованных парных разрыва v1 и выборочное SD. Синтетический тест v2 проверил знаменатель по полным парам, а синтетический график проверен визуально. [Таблицы и кривые F-03](REPRODUCIBILITY.md#сравнение-бюджетов-для-f-03)
+
 ## Исторический CPU replay
 
 Повторная оценка архивных v1 checkpoint выполнялась отдельно для Clean и Robust seed 42 с `OMP_NUM_THREADS=1` и `MKL_NUM_THREADS=1`. SHA-256 checkpoint и новых NPZ, а также идентификаторы среды приведены в CSV. Код evaluator был зафиксирован в `2043fef`. Локальные NPZ лежат в `tmp/v2-f02-replay/predictions/`. [Сверка новых и опубликованных хешей](../../report/core_v2/tables/f02_v1_replay.csv)

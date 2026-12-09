@@ -1,0 +1,4 @@
+protocol,epochs,seed,clean_accuracy,clean_best_epoch,robust_accuracy,robust_best_epoch,gap_pp
+core-v1,40,42,0.8712,35,0.8669,40,-0.42999999999999705
+core-v1,40,123,0.8753,38,0.8645,40,-1.079999999999992
+core-v1,40,2026,0.8687,34,0.8666,39,-0.20999999999999908

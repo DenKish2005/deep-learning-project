@@ -1,0 +1,2 @@
+protocol,epochs,n_pairs,n_unpaired_seeds,clean_mean_pct,robust_mean_pct,gap_mean_pp,gap_sample_sd_pp
+core-v1,40,3,0,87.17333333333332,86.6,-0.5733333333333294,0.4523641600893356
