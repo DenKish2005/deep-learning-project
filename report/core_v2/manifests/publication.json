@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "scope": "engineering-and-pilots",
+  "historical_baseline": "70f6e46ee5d604ffaa25a438668f76f8f6d11631",
+  "training": {
+    "completed_pilot_runs": 8,
+    "approved_full_runs": 0,
+    "completed_full_runs": 0
+  },
+  "primary_endpoint_status": "pending_team_approval_and_core_training",
+  "independent_v2_replay_status": "pending",
+  "artifacts": [
+    {
+      "path": ".gitattributes",
+      "sha256": "0a62e5ecdb4046360b2739183b39d8dc0026af3d6d1849c4ab449635a6d6d7f3",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "configs/v2/p0.yaml",
+      "sha256": "15515c3ae180aaef0bc287123e857df6edaa16cecb556e1ffe8595224a1c05c4",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "data/splits/cifar10_split_v1.npz",
+      "sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+      "hash_format": "file-bytes"
+    },
+    {
+      "path": "data/splits/normalization.json",
+      "sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688",
+      "hash_format": "file-bytes"
+    },
+    {
+      "path": "data/splits/split_manifest.json",
+      "sha256": "8742e5d48e4001e7f6a61f924bc524ab33f2276a256bc716407a98fc9bc86a21",
+      "hash_format": "file-bytes"
+    },
+    {
+      "path": "docs/v2/DECISIONS.md",
+      "sha256": "410313d082f7194448cc252102034b0534efcc9d19ae69993f5595fa17111df2",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "docs/v2/ERROR_ANALYSIS.md",
+      "sha256": "ed299c7d8df7abe43aaf8b1df11e869541d762a996e94385ffc28c98d1a4d12e",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "docs/v2/IMPLEMENTATION_CHECKLIST.md",
+      "sha256": "aa1132a5a24766b9ceabca19e2ee1a4c0ddde43f6f739ded73fd4397f14903d1",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "docs/v2/PROTOCOL.md",
+      "sha256": "9eadfc4e537c53cd54ee87eebcc387ee650687ac870a7e384926b12f105847a7",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "docs/v2/REPRODUCIBILITY.md",
+      "sha256": "83bc320b2bec06f3a4c71468deedc9a7758f28efd82db2097f4fce78666ca4d3",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "docs/v2/VERIFICATION.md",
+      "sha256": "6c398977a2b7444a3a29e0da70258171da43c486b80671758ad34c1bc5c51df7",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "README.md",
+      "sha256": "c8095f99879b43ebb9f205dcd8b01acb8c86ee3b55a385c91b8318974d85f306",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "report/ai_usage.md",
+      "sha256": "5101e0c9e8e85dde447371a17b1c00bbd5ec816787ae6295deedd57a4ec91ecd",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "report/core_v1/raw_results.csv",
+      "sha256": "5b7a962956448593b6ad6818b8ad9ed2a5ea2ba87a5f2f532caf8d7b7fff2adf",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "report/core_v2/defense_draft.pptx",
+      "sha256": "9fcf45610e6049a25066b9d2f91717ed8d33048ec9d1b5e66a15b57e3feef335",
+      "hash_format": "file-bytes"
+    },
+    {
+      "path": "report/core_v2/figures/f02_fft_controls.png",
+      "sha256": "dd15d8d889bc50d049385eebd74a5d4dbf39775629b74c36987e8f3dd82080dd",
+      "hash_format": "file-bytes"
+    },
+    {
+      "path": "report/core_v2/figures/f02_v1_examples.png",
+      "sha256": "69bc35a0106a644d60fd2c16ff0570ab00dce29f10d48b1332e64331e0f00a4c",
+      "hash_format": "file-bytes"
+    },
+    {
+      "path": "report/core_v2/manifests/f02_probe.json",
+      "sha256": "596a4a00eb9d22944656493379cd6d31f371d866c13a397f94730442389d1373",
+      "hash_format": "file-bytes"
+    },
+    {
+      "path": "report/core_v2/manifests/full-p0_plan.json",
+      "sha256": "f33339f02e344d228cc3836ab8f4fd7ff7cdfdf2ce0d7fad12b642fbe6c7c7d8",
+      "hash_format": "file-bytes"
+    },
+    {
+      "path": "report/core_v2/manifests/overfit64.json",
+      "sha256": "a4656c1b15067f269b664e04ed22481a77c467f836f0d99d037b5d4c4e2d0f83",
+      "hash_format": "file-bytes"
+    },
+    {
+      "path": "report/core_v2/manifests/pilots.json",
+      "sha256": "ee93c8460e7b595e44ce6b964c4577586faada27ac17d10b2a35a60295929547",
+      "hash_format": "file-bytes"
+    },
+    {
+      "path": "report/core_v2/manifests/reduced-p0_plan.json",
+      "sha256": "624b5a32e7c5c59ffcd0390a73d25323cc071232c308b7950476be1186f49998",
+      "hash_format": "file-bytes"
+    },
+    {
+      "path": "report/core_v2/manifests/validation_benchmark.json",
+      "sha256": "0dba738e7a5721cae16be4afa045f25a37d9754338be62a90eb58d625c2b5971",
+      "hash_format": "file-bytes"
+    },
+    {
+      "path": "report/core_v2/README.md",
+      "sha256": "3a95623434525587cfcab7f4e00a0fc1ad844d8820baccf8a896f462d49affb6",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "report/core_v2/tables/budget_summary.csv",
+      "sha256": "058bcab813a304c337b3b875e3ef52aaa98b508f3d44c552cf3d8236445b4cbb",
+      "hash_format": "file-bytes"
+    },
+    {
+      "path": "report/core_v2/tables/evaluation_throughput.csv",
+      "sha256": "392d8d279fe058a871e6a79df8f5964c949e303c6b907fc12a833650cc2ddac3",
+      "hash_format": "file-bytes"
+    },
+    {
+      "path": "report/core_v2/tables/f02_fft_summary.csv",
+      "sha256": "981180e262c95ca0802fe5fd7b36a5da499e7491f6d5c6d7ef725b8661456223",
+      "hash_format": "file-bytes"
+    },
+    {
+      "path": "report/core_v2/tables/f02_interventions.csv",
+      "sha256": "5c68f3fcd4f4d0f304703fcb7eec9208a5778d76c71b087c4c0da4f216905e50",
+      "hash_format": "file-bytes"
+    },
+    {
+      "path": "report/core_v2/tables/f02_radial_fft.csv",
+      "sha256": "bc5944f454b2f9db0114dbb6bf7b32da1a7b6dc60e97999b8e64d426c9aa4864",
+      "hash_format": "file-bytes"
+    },
+    {
+      "path": "report/core_v2/tables/f02_v1_examples.csv",
+      "sha256": "b80aabf42d8d40ac6153c4455e56f5be2ee7441154041b58741d7d4857bac1e6",
+      "hash_format": "file-bytes"
+    },
+    {
+      "path": "report/core_v2/tables/f02_v1_headroom.csv",
+      "sha256": "cafc153e14090eb24880f0a96f0915593df8a51ab12ef0ea36688f9616194d8f",
+      "hash_format": "file-bytes"
+    },
+    {
+      "path": "report/core_v2/tables/f02_v1_replay.csv",
+      "sha256": "34725004f1eb4c90c5fa96bd3ad203c5da7a66df2b71a18c4b6293ed5cb26f1a",
+      "hash_format": "file-bytes"
+    },
+    {
+      "path": "report/core_v2/tables/pilot_budget.csv",
+      "sha256": "7b7ae2afacb3b71c1e10cb54a06c0604d201534af20f825391c5628a1ad8d307",
+      "hash_format": "file-bytes"
+    },
+    {
+      "path": "report/core_v2/tables/queue_budget.csv",
+      "sha256": "dd7b8bbc498c5976fb42273e8a4c87c7f18ede5ac6e300afa6a06c6d09d9540f",
+      "hash_format": "file-bytes"
+    },
+    {
+      "path": "RobustNet_V2_CRS_RU (1).docx",
+      "sha256": "569cc5545a6d3fa0eef896e94ce6b17247caf9509330c53ed053ca0a2bd3abfa",
+      "hash_format": "file-bytes"
+    },
+    {
+      "path": "scripts/aggregate_v2.py",
+      "sha256": "e72ee42132b2aec35fc082533eb9ee7386d4e9b9789741ad6d7e0e38d8b73bab",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "scripts/analyze_f02.py",
+      "sha256": "e983ee21bf16ccd4d9df22b0880a24d15864dd2d75e87f9e79fee64095ac5efe",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "scripts/analyze_paired.py",
+      "sha256": "758ba25d72f8aae1c49a7bc80336950446334d26d46160bead170c82b3b0ac75",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "scripts/budget_v2.py",
+      "sha256": "cf59911d2188848450259f850c8ba1861efb2a7c79ca234d3c1632412d801062",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "scripts/diagnose_v2.py",
+      "sha256": "ffe8a81f4d0768ba3aa6d17bd6cdf2abfed2ed69201649f0aac946259c49b980",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "scripts/probe_f02.py",
+      "sha256": "33980ec723ed4d7c3ffd45ef1b8b6f4b612215ae85c6df1fe35617548f40df8e",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "scripts/run_v2.py",
+      "sha256": "3d3cb10b8ca8b5f0edf0f0ff1ab7d22144eef530276d75ba60ed27b8d7723001",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "src/adaptive_model.py",
+      "sha256": "cfb5e96ad35f87f07ce6592a017aab3e234f03b563990791869025ce33ad8e7e",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "src/config_v2.py",
+      "sha256": "eea41f0f1ae7d7839237411d92a6a15049d04070c0c0de0bc46a02b3aa9f1b50",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "src/corruption_policy_v2.py",
+      "sha256": "1c3af7bd5c2c0eeb32c435c58942f022d3728172f2cf1429303317cd5ce4dda0",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "src/data.py",
+      "sha256": "0a86f1e30383e9006878f7c7b779c77b2cfd4a8ee95a1e68b6f3dc3cb837ed16",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "src/evaluate.py",
+      "sha256": "89b258ebd755ef7d36a121fccdc06a512ba09714c4780fb9721053454fc4b99c",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "src/evaluate_v2.py",
+      "sha256": "3c9f8abfe895f1ad91adbe8f370ed9272d144d3f2a6838aabea75164ebbd91c5",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "src/losses_v2.py",
+      "sha256": "c30355eed3973760f185ebec3b59576168d621b1205e54fe034a30c50af5926f",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "src/models.py",
+      "sha256": "5ba35ce1e5c841244896113e7ce76aa6c8cbb4e4e3212a60ffa1626d0be4eea4",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "src/paired_data.py",
+      "sha256": "d5910176e44766628a518269402f0d4c7382986ad0c8dbe389556450008cf4b8",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "src/train_v2.py",
+      "sha256": "195ca8b18067bc32dc747380bb863866155c0230688a4ec889d47d61abf6ccc5",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "src/utils.py",
+      "sha256": "5ad03dfb4cc81c232224bf60a04b0a6a3189de8c48534c837e8784d3a4028610",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "tests/test_adaptive_v2.py",
+      "sha256": "7783a78b52e0338c29669c9e88fcb8fd9e6bf45be958c68c665acee1e0e631c3",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "tests/test_evaluate_v2.py",
+      "sha256": "78c3690117acbd95ee140d3dd051c3bf4bc89cfd13be1bc9d50cb73b73058c04",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "tests/test_losses_v2.py",
+      "sha256": "71605a4637577671dba45a507ab2a1787c7730834e72ceb5a029db6c45ba21ed",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "tests/test_paired_data_v2.py",
+      "sha256": "22e5c6d5159e9cc71b0e9ac897a0dbfafa83e76f8b0c398e747679057e60afd1",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "tests/test_train_v2.py",
+      "sha256": "a94e55e428802e69b211d74a720b39a7d4b6159b3f11d15f15f5a732a9e272cd",
+      "hash_format": "text-lf"
+    }
+  ]
+}
