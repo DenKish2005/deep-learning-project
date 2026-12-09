@@ -1,0 +1,19 @@
+schema_version: 2
+variants:
+  M01: {model: compact, policy: clean, views: 1}
+  M02: {model: compact, policy: full, views: 1}
+  M03: {model: compact, policy: full, views: 2}
+  M04: {model: wide, policy: full, views: 2, width: 33}
+  M05: {model: compact, policy: full, views: 2, con: 0.5}
+  M06: {model: adaptive, policy: full, views: 2}
+  M07: {model: adaptive, policy: full, views: 2, event: 0.2, sev: 0.1}
+  M08: {model: adaptive, policy: full, views: 2, con: 0.5, event: 0.2, sev: 0.1}
+  L01: {base: M02, policy: LOCO-N}
+  L02: {base: M03, policy: LOCO-N}
+  L03: {base: M08, policy: LOCO-N}
+  L04: {base: M02, policy: LOCO-B}
+  L05: {base: M03, policy: LOCO-B}
+  L06: {base: M08, policy: LOCO-B}
+  L07: {base: M02, policy: LOCO-D}
+  L08: {base: M03, policy: LOCO-D}
+  L09: {base: M08, policy: LOCO-D}
