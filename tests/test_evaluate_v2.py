@@ -9,6 +9,8 @@ from torch import nn
 from scripts.aggregate_v2 import aggregate_results
 from scripts.analyze_paired import compare_inputs, paired_groups, replay_differences
 from scripts.run_v2 import build_plan, plan_record
+from src import evaluate_v2
+from src.adaptive_model import make_model
 from src.evaluate import EvaluationProvenance, build_conditions, evaluate_condition
 from src.evaluate_v2 import read_condition, write_condition
 from src.data import compute_normalization
@@ -117,3 +119,40 @@ def test_paired_groups_follow_original_ids():
     groups = paired_groups(ids, targets, baseline, full)
     assert [(row['id'], row['group']) for row in groups] == [
         (0, 'both_correct'), (1, 'harmed'), (12, 'both_wrong'), (20, 'corrected')]
+
+
+def test_v2_checkpoint_evaluation_and_resume_on_synthetic_partition(tmp_path, monkeypatch):
+    class SyntheticPartition:
+        train = False
+        data = np.random.default_rng(3).integers(0, 256, (4, 32, 32, 3), dtype=np.uint8)
+        targets = [0, 1, 2, 3]
+
+        def __len__(self):
+            return len(self.targets)
+
+    base = SyntheticPartition()
+    dataset_dir = tmp_path / evaluate_v2.BASE_FOLDER
+    dataset_dir.mkdir()
+    test_file = dataset_dir / 'test_batch'
+    test_file.write_bytes(b'synthetic fixture')
+    normalization = tmp_path / 'norm.json'
+    normalization.write_text(json.dumps({
+        'statistics': compute_normalization(base.data, np.arange(len(base))),
+    }), encoding='utf-8')
+    config, = build_plan(variants=['M08'], seeds=[42], device='cpu')
+    config['dataset'].update(root=str(tmp_path), normalization_path=str(normalization),
+                             normalization_sha256=sha256_file(normalization))
+    artifact = '1' * 64
+    run = {'config': config, 'artifacts': {'best.pt': artifact},
+           'identity': {'config_hash': artifact}, 'approval_sha256': artifact}
+    state = {'model': make_model(config).state_dict()}
+    monkeypatch.setattr(evaluate_v2, 'approved_run', lambda *_: run)
+    monkeypatch.setattr(evaluate_v2, 'load_checkpoint', lambda *a, **k: state)
+    monkeypatch.setattr(evaluate_v2, 'load_cifar10', lambda *a, **k: base)
+    monkeypatch.setattr(evaluate_v2, 'TEST_SHA256', sha256_file(test_file))
+    options = {'device': 'cpu', 'batch_size': 2}
+    first = evaluate_v2.evaluate_run(tmp_path / 'run', tmp_path / 'out', None, **options)
+    assert len(first['artifacts']) == 16
+    assert evaluate_v2.evaluate_run(tmp_path / 'run', tmp_path / 'out', None, **options) == first
+    with pytest.raises(ValueError, match='original backend'):
+        evaluate_v2.evaluate_run(tmp_path / 'run', tmp_path / 'out', None, device='cpu', batch_size=4)
