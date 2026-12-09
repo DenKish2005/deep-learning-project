@@ -88,18 +88,64 @@ def audit_replay(replay, source=SOURCE):
     return pd.DataFrame(evidence), pd.DataFrame(examples)
 
 
+def plot_examples(examples, figure_path):
+    import matplotlib
+
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    import torch
+
+    from src.corruptions import apply_corruption, keyed_test_generator
+    from src.data import CLASSES, load_cifar10
+
+    base = load_cifar10(Path('data/raw'), train=False)
+    figure, axes = plt.subplots(3, 4, figsize=(10.8, 8.7), layout='constrained')
+    for i, (family, label) in enumerate(zip(FAMILIES, ('Noise', 'Blur', 'Darkening'), strict=True)):
+        condition = f'{family}-s5'
+        for j, group in enumerate(('corrected', 'harmed')):
+            panels = axes[i, 2*j:2*j + 2]
+            for panel in panels:
+                panel.axis('off')
+            rows = examples[(examples['condition'] == condition) & (examples['group'] == group)]
+            if rows.empty or not rows.iloc[0]['group_size']:
+                panels[0].set_title(f'{label} · {group} (empty)')
+                continue
+            row = rows.iloc[0]
+            original_id = int(row['id'])
+            raw = torch.from_numpy(base.data[original_id].copy()).permute(2, 0, 1).float().div_(255.)
+            generator = keyed_test_generator(original_id, namespace='cifar10-python/original-test') \
+                if family == 'gaussian_noise' else None
+            corrupted = apply_corruption(raw, family, 5, generator)
+            y = CLASSES[int(row['target'])]
+            before = CLASSES[int(row['baseline_prediction'])]
+            after = CLASSES[int(row['comparison_prediction'])]
+            panels[0].imshow(raw.permute(1, 2, 0), interpolation='nearest')
+            panels[1].imshow(corrupted.permute(1, 2, 0), interpolation='nearest')
+            panels[0].set_title(f'{label} · {group}\n#{original_id} · true {y}', fontsize=10)
+            panels[1].set_title(f's5 · Clean → Robust\n{before} → {after}', fontsize=10)
+    figure.suptitle('Core-v1 seed 42, CPU replay. First original ID in each group')
+    figure_path.parent.mkdir(parents=True, exist_ok=True)
+    figure.savefig(figure_path, dpi=156)
+    plt.close(figure)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, default=SOURCE)
     parser.add_argument('--replay-root', type=Path)
     parser.add_argument('--output', type=Path, default=OUT)
+    parser.add_argument('--figures', action='store_true')
     args = parser.parse_args(argv)
+    if args.figures and args.replay_root is None:
+        parser.error('--figures requires --replay-root')
     args.output.mkdir(parents=True, exist_ok=True)
     historical_headroom(args.source).to_csv(args.output / 'f02_v1_headroom.csv', index=False)
     if args.replay_root:
         evidence, examples = audit_replay(args.replay_root, args.source)
         evidence.to_csv(args.output / 'f02_v1_replay.csv', index=False)
         examples.to_csv(args.output / 'f02_v1_examples.csv', index=False)
+        if args.figures:
+            plot_examples(examples, args.output.parent / 'figures' / 'f02_v1_examples.png')
 
 
 if __name__ == '__main__':
