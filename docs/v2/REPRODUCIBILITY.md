@@ -29,6 +29,8 @@ $env:CUBLAS_WORKSPACE_CONFIG = ':4096:8'
 & $v2Python -m scripts.aggregate_v2 --approval docs/v2/approval.json
 ```
 
+При `--verify-only` очередь сверяет SHA-256 согласования для каждого прогона. Проверка сопоставляет размеры частей, число обновлений в истории и состоянии AdamW, cosine schedule и счётчики событий с конфигом. Она заново выбирает лучшую эпоху по clean validation accuracy, loss и номеру эпохи, затем сверяет веса `best.pt` и строки `history.csv` с `last.pt`.
+
 Evaluator проверяет утверждённые манифесты и веса, затем открывает test и сохраняет 16 условий на каждый checkpoint. Каждое условие содержит отсортированные IDs, targets, logits и SHA-256 raw и normalized входов по ID. Агрегатор пересчитывает accuracy, Macro-F1 и confusion matrix и проверяет совпадение входов между моделями. Архив для команды должен содержать `best.pt`, `last.pt`, `history.csv`, `intent.json`, `run_manifest.json` и полный каталог оценки с манифестом. Запишите ссылку и SHA-256 архива при передаче команде.
 
 ## Передача артефактов

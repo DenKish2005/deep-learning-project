@@ -33,6 +33,8 @@ git diff --check
 
 После добавления упаковки чекпоинтов команда `python -m pytest -q tests/test_package_v2.py tests/test_train_v2.py tests/test_evaluate_v2.py` дала 12 passed. Реальные восемь пилотов восстановлены из ZIP с проверкой хешей 40 файлов. `scripts.run_v2 --verify-only` подтвердил 8 из 8 прогона в восстановленном каталоге. [Команды упаковки](REPRODUCIBILITY.md#передача-артефактов) · [SHA-256 ZIP](../../report/core_v2/manifests/pilot_transfer.json)
 
+После расширения проверки завершённых прогонов команда `python -m pytest -q tests/test_train_v2.py tests/test_checkpoints.py tests/test_package_v2.py tests/test_evaluate_v2.py` дала 18 passed. Синтетическая 100-эпоховая история проверила 35 200 обновлений, исключение noise из LOCO-N и выбор более ранней эпохи при равных accuracy и loss. Восемь восстановленных пилотов повторно прошли `--verify-only`: по 45 000 train, 5 000 validation и 352 обновления. Вычисленный LR проверен против PyTorch CosineAnnealingLR на всех 100 шагах.
+
 ## Исторический CPU replay
 
 Повторная оценка архивных v1 checkpoint выполнялась отдельно для Clean и Robust seed 42 с `OMP_NUM_THREADS=1` и `MKL_NUM_THREADS=1`. SHA-256 checkpoint и новых NPZ, а также идентификаторы среды приведены в CSV. Код evaluator был зафиксирован в `2043fef`. Локальные NPZ лежат в `tmp/v2-f02-replay/predictions/`. [Сверка новых и опубликованных хешей](../../report/core_v2/tables/f02_v1_replay.csv)

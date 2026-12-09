@@ -58,12 +58,12 @@
     },
     {
       "path": "docs/v2/REPRODUCIBILITY.md",
-      "sha256": "10928726d4d86230efb9b20a37531c47102b9288c94d1407bc7a609ee212832e",
+      "sha256": "685073daf353243dc2ab16bc8daa0011e47854921d1e6530207310d7921f020d",
       "hash_format": "text-lf"
     },
     {
       "path": "docs/v2/VERIFICATION.md",
-      "sha256": "84c1cc0550361929a8ace0997cdf91b5fa107e5f2d58f672fd4b4a7d45d932e3",
+      "sha256": "b1ab0f7b77b1af2a612328287be0e67fee2b27e671c4fc0e9f457d8dd38943fe",
       "hash_format": "text-lf"
     },
     {
@@ -263,12 +263,17 @@
     },
     {
       "path": "scripts/run_v2.py",
-      "sha256": "3d3cb10b8ca8b5f0edf0f0ff1ab7d22144eef530276d75ba60ed27b8d7723001",
+      "sha256": "5e16cfd435ad486d936b697b8ad8400ae5135baff299c8a891820faa587f5068",
       "hash_format": "text-lf"
     },
     {
       "path": "src/adaptive_model.py",
       "sha256": "cfb5e96ad35f87f07ce6592a017aab3e234f03b563990791869025ce33ad8e7e",
+      "hash_format": "text-lf"
+    },
+    {
+      "path": "src/checkpoints.py",
+      "sha256": "5bb85c7ff187b6ff145d7e21c05306df7f41b7e917647496b0ceaa728353eb14",
       "hash_format": "text-lf"
     },
     {
@@ -313,7 +318,7 @@
     },
     {
       "path": "src/train_v2.py",
-      "sha256": "195ca8b18067bc32dc747380bb863866155c0230688a4ec889d47d61abf6ccc5",
+      "sha256": "374198f55e1fb33988be6b65fd7bb10b3b5ff3746ef3876e71d2fe3403676f5c",
       "hash_format": "text-lf"
     },
     {
@@ -348,7 +353,7 @@
     },
     {
       "path": "tests/test_train_v2.py",
-      "sha256": "a94e55e428802e69b211d74a720b39a7d4b6159b3f11d15f15f5a732a9e272cd",
+      "sha256": "b58f8507fb2790720d31e5f8340ba3e12bf38eac2ce3b378fc91d01c1b56cacd",
       "hash_format": "text-lf"
     }
   ]
