@@ -37,7 +37,7 @@ Evaluator проверяет утверждённые манифесты и ве
 
 ```powershell
 & $v2Python -m src.evaluate_v2 --run <run-directory> --approval docs/v2/approval.json --output-root tmp/v2-independent --device cuda
-& $v2Python -m scripts.analyze_paired <original-eval-directory> <replayed-eval-directory> --replay --atol 1e-5 --rtol 1e-5 --output tmp/v2-independent/replay.csv
+& $v2Python -m scripts.analyze_paired <original-eval-directory> <replayed-eval-directory> --replay --atol 1e-5 --rtol 1e-5 --output tmp/v2-independent/replay.csv --differences tmp/v2-independent/replay_by_id.csv
 ```
 
-Перенесите CSV, команду, проверенный SHA-256 весов и запись среды в журнал и попросите второго участника подтвердить вывод. Машинная проверка расхождений запускается и на синтетических данных. T10 ждёт утверждённых весов и независимого участника.
+Сводка содержит SHA-256 checkpoint, идентификаторы обеих сред и счётчики по условиям. В `replay_by_id.csv` попадает каждый несовпавший исходный ID с хешами входов, targets, предсказаниями, номерами классов за допуском и максимальной разницей logits. При полном совпадении файл содержит только заголовок. Перенесите оба CSV, команду и запись backend в журнал приёмки. T10 ждёт утверждённых весов и подтверждения независимого участника.
