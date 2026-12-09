@@ -31,6 +31,24 @@ $env:CUBLAS_WORKSPACE_CONFIG = ':4096:8'
 
 Evaluator проверяет утверждённые манифесты и веса, затем открывает test и сохраняет 16 условий на каждый checkpoint. Каждое условие содержит отсортированные IDs, targets, logits и SHA-256 raw и normalized входов по ID. Агрегатор пересчитывает accuracy, Macro-F1 и confusion matrix и проверяет совпадение входов между моделями. Архив для команды должен содержать `best.pt`, `last.pt`, `history.csv`, `intent.json`, `run_manifest.json` и полный каталог оценки с манифестом. Запишите ссылку и SHA-256 архива при передаче команде.
 
+## Передача артефактов
+
+`scripts.package_v2` собирает ZIP только из файлов завершённых запусков, проверяет SHA-256 каждого файла и сохраняет внутри манифест. При восстановлении команда повторно проверяет манифесты и загружает оба checkpoint. Для независимого запуска берите нужный каталог из `checkpoints/<run-id>/` внутри восстановленного пакета.
+
+```powershell
+& $v2Python -m scripts.package_v2 create tmp/v2-transfer/pilots.zip --pilots --training-root outputs/checkpoints/core-v2/pilots
+$pilotSha = (Get-FileHash -Algorithm SHA256 tmp/v2-transfer/pilots.zip).Hash
+& $v2Python -m scripts.package_v2 verify tmp/v2-transfer/pilots.zip --sha256 $pilotSha --restore tmp/v2-transfer/restored
+```
+
+После завершения утверждённой серии `--approval` связывает ZIP с решением команды. `--evaluation-root` включает 16 сохранённых оценок каждого выбранного прогона. Для пакета только с нужными моделями передайте повторяемый `--run-id`. Получатель сверяет хеш ZIP с записью передачи и восстанавливает файлы в новый каталог.
+
+```powershell
+& $v2Python -m scripts.package_v2 create tmp/v2-transfer/core.zip --approval docs/v2/approval.json --evaluation-root outputs/predictions/core-v2
+```
+
+Локальная проверка восстановила восемь пилотов из `tmp/v2-transfer/pilots.zip`. В Git сохранены SHA-256 и список запусков. Путь к командному хранилищу остаётся открытым. [Запись проверки архива](../../report/core_v2/manifests/pilot_transfer.json)
+
 ## Независимая проверка T10
 
 Участник, который не обучал проверяемые модели, берёт M01 и M08 seed 42 из архива, восстанавливает checkout в чистом окружении и сверяет хеши до запуска. В сокращённой очереди вместо M08 используется Full LOCO-N (L03) seed 42. Перед сравнением запишите backend, PyTorch, CUDA, batch size и допуски. Для предварительного плана ожидается совпадение targets, argmax и хешей входов. Допуски на logits составляют `atol=1e-5`, `rtol=1e-5`. Проверяющий подтверждает их до запуска. Отличия между backend могут изменить результат проверки.

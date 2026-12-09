@@ -31,6 +31,8 @@ git diff --check
 
 После добавления панелей F-02 тот же набор дал 81 passed. Для v2 проверены хеш реконструированного примера, отклонение изменённой сводки и отказ CLI без согласования. Панели v1 сверены с CPU replay. Шесть PNG покрывают 96 примеров из 24 групп. Повторная генерация сохранила байты трёх опубликованных CSV и обзорного PNG.
 
+После добавления упаковки чекпоинтов команда `python -m pytest -q tests/test_package_v2.py tests/test_train_v2.py tests/test_evaluate_v2.py` дала 12 passed. Реальные восемь пилотов восстановлены из ZIP с проверкой хешей 40 файлов. `scripts.run_v2 --verify-only` подтвердил 8 из 8 прогона в восстановленном каталоге. [Команды упаковки](REPRODUCIBILITY.md#передача-артефактов) · [SHA-256 ZIP](../../report/core_v2/manifests/pilot_transfer.json)
+
 ## Исторический CPU replay
 
 Повторная оценка архивных v1 checkpoint выполнялась отдельно для Clean и Robust seed 42 с `OMP_NUM_THREADS=1` и `MKL_NUM_THREADS=1`. SHA-256 checkpoint и новых NPZ, а также идентификаторы среды приведены в CSV. Код evaluator был зафиксирован в `2043fef`. Локальные NPZ лежат в `tmp/v2-f02-replay/predictions/`. [Сверка новых и опубликованных хешей](../../report/core_v2/tables/f02_v1_replay.csv)
