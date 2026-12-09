@@ -8,7 +8,7 @@ import pytest
 import torch
 from torch import nn
 
-from scripts.aggregate_v2 import aggregate_results
+from scripts.aggregate_v2 import aggregate_results, f03_tables, historical_f03_runs
 from scripts import analyze_paired
 from scripts.analyze_paired import compare_inputs, paired_groups, replay_differences
 from scripts.paired_figures import example_pixels
@@ -101,6 +101,35 @@ def test_t08_p0_matrix_coverage_and_statistics():
         aggregate_results(frame.iloc[:-1])
     with pytest.raises(ValueError, match='duplicate'):
         aggregate_results(pd.concat([frame, frame.iloc[:1]]))
+
+
+def test_f03_compares_budgets_using_only_complete_seed_pairs():
+    current = pd.DataFrame([
+        ('M01', 42, .90, 81), ('M02', 42, .91, 87),
+        ('M01', 123, .92, 83), ('M02', 123, .91, 89),
+        ('M01', 2026, .89, 80),
+    ], columns=['variant', 'seed', 'clean_accuracy', 'best_epoch'])
+    tables = f03_tables(historical_f03_runs(), current)
+    detail = tables['clean_gap_by_seed'].set_index(['protocol', 'seed'])
+    summary = tables['clean_gap_summary'].set_index('protocol')
+    historical = detail.loc['core-v1']
+    assert list(historical.index) == [42, 123, 2026]
+    assert historical['gap_pp'].tolist() == pytest.approx([-.43, -1.08, -.21])
+    assert historical['clean_best_epoch'].tolist() == [35, 38, 34]
+    assert historical['robust_best_epoch'].tolist() == [40, 40, 39]
+    assert summary.loc['core-v1', 'epochs'] == 40
+    assert summary.loc['core-v1', 'n_pairs'] == 3
+    assert summary.loc['core-v1', 'gap_mean_pp'] == pytest.approx(-1.72 / 3)
+    assert summary.loc['core-v2', 'epochs'] == 100
+    assert summary.loc['core-v2', 'n_pairs'] == 2
+    assert summary.loc['core-v2', 'n_unpaired_seeds'] == 1
+    assert summary.loc['core-v2', 'gap_mean_pp'] == pytest.approx(0)
+    assert summary.loc['core-v2', 'gap_sample_sd_pp'] == pytest.approx(np.sqrt(2))
+    assert detail.loc[('core-v2', 42), 'robust_best_epoch'] == 87
+    assert np.isnan(detail.loc[('core-v2', 2026), 'gap_pp'])
+    duplicated = pd.concat([current, current.iloc[:1]], ignore_index=True)
+    with pytest.raises(ValueError, match='not unique'):
+        f03_tables(historical_f03_runs(), duplicated)
 
 
 def test_t07_full_condition_id_coverage(tmp_path):

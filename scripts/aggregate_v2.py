@@ -17,6 +17,49 @@ from src.train_v2 import CHECKPOINT_ROOT
 from src.utils import sha256_file
 
 
+def historical_f03_runs():
+    """Recover the six baseline measurements from the verified v1 archive."""
+    from scripts.plot_core_figures import read_inputs
+
+    histories, summaries, _ = read_inputs()
+    accuracy = summaries['run_summary']['clean_accuracy']
+    variants = {'clean_cnn': 'M01', 'robust_cnn': 'M02'}
+    return pd.DataFrame([
+        {'variant': variants[model], 'seed': seed, 'best_epoch': best_epoch,
+         'clean_accuracy': accuracy.loc[model, seed]}
+        for (model, seed), (_, best_epoch) in histories.items()
+    ])
+
+
+def f03_tables(historical, current=None):
+    """Keep the two cosine budgets separate and pair Clean/Robust by seed."""
+    sources = [('core-v1', 40, historical)]
+    if current is not None:
+        sources.append(('core-v2', 100, current))
+    detail, overview = [], []
+    for protocol, epochs, runs in sources:
+        columns = ['seed', 'clean_accuracy', 'best_epoch']
+        clean = runs.loc[runs['variant'] == 'M01', columns].rename(
+            columns={'best_epoch': 'clean_best_epoch'})
+        robust = runs.loc[runs['variant'] == 'M02', columns].rename(
+            columns={'clean_accuracy': 'robust_accuracy', 'best_epoch': 'robust_best_epoch'})
+        pairs = clean.merge(robust, on='seed', how='outer', validate='one_to_one').sort_values('seed')
+        pairs['gap_pp'] = 100 * (pairs['robust_accuracy'] - pairs['clean_accuracy'])
+        pairs.insert(0, 'epochs', epochs)
+        pairs.insert(0, 'protocol', protocol)
+        complete = pairs.dropna(subset=['gap_pp'])
+        if not pairs.empty:
+            detail.append(pairs)
+        overview.append({'protocol': protocol, 'epochs': epochs, 'n_pairs': len(complete),
+                         'n_unpaired_seeds': len(pairs) - len(complete),
+                         'clean_mean_pct': 100 * complete['clean_accuracy'].mean(),
+                         'robust_mean_pct': 100 * complete['robust_accuracy'].mean(),
+                         'gap_mean_pp': complete['gap_pp'].mean(),
+                         'gap_sample_sd_pp': complete['gap_pp'].std(ddof=1)})
+    return {'clean_gap_by_seed': pd.concat(detail, ignore_index=True),
+            'clean_gap_summary': pd.DataFrame(overview)}
+
+
 def read_matrix(approved, eval_root, training_root, approval):
     rows, histories = [], []
     references = {}
@@ -150,35 +193,63 @@ def plot_curves(history, output):
 
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
 
     selection = history[history['variant'].isin(('M01', 'M02'))]
     if selection.empty:
         return
     output.parent.mkdir(parents=True, exist_ok=True)
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4), layout='constrained')
-    for (variant, seed), group in selection.groupby(['variant', 'seed']):
-        best = group[group['epoch'] == group['best_epoch'].iloc[-1]]
-        for ax, name, label in zip(axes, ('accuracy', 'loss'), ('Accuracy (%)', 'Cross-entropy'), strict=True):
-            factor = 100 if name == 'accuracy' else 1
-            line, = ax.plot(group['epoch'], factor * group[f'val_{name}'], label=f'{variant}, seed {seed}')
-            ax.scatter(best['epoch'], factor * best[f'val_{name}'], color=line.get_color(), s=18)
-            ax.set(xlabel='Epoch', ylabel=label)
-    axes[0].legend(fontsize=7)
-    fig.suptitle('Core-v2 clean validation, 100 epochs')
+    seeds = sorted(selection['seed'].unique())
+    colors = {'M01': '#3569a6', 'M02': '#b66428'}
+    fig, axes = plt.subplots(2, len(seeds), figsize=(3.9 * len(seeds), 6.0), squeeze=False,
+                             sharex='col', sharey='row', layout='constrained')
+    for column, seed in enumerate(seeds):
+        axes[0, column].set_title(f'Seed {seed}')
+        axes[1, column].set(xlabel='Epoch', xlim=(1, 100), xticks=(1, 20, 40, 60, 80, 100))
+        for variant, group in selection[selection['seed'] == seed].groupby('variant'):
+            group = group.sort_values('epoch')
+            best = group[group['epoch'] == group['best_epoch'].iloc[-1]]
+            for row, (name, factor) in enumerate((('accuracy', 100), ('loss', 1))):
+                for split, style in (('train', '-'), ('val', '--')):
+                    axes[row, column].plot(group['epoch'], factor * group[f'{split}_{name}'],
+                                           style, color=colors[variant], linewidth=1.5)
+                axes[row, column].scatter(best['epoch'], factor * best[f'val_{name}'],
+                                          color=colors[variant], edgecolors='white', marker='D', s=42, zorder=3)
+    axes[0, 0].set_ylabel('Accuracy (%)')
+    axes[1, 0].set_ylabel('Cross-entropy')
+    handles = [Line2D([], [], color=colors[model], label=label) for model, label in
+               (('M01', 'M01 Clean'), ('M02', 'M02 Robust')) if model in selection['variant'].values]
+    handles.extend([Line2D([], [], color='#414751', label='Train'),
+                    Line2D([], [], color='#414751', linestyle='--', label='Clean validation'),
+                    Line2D([], [], color='#414751', marker='D', linestyle='none', label='Selected epoch')])
+    fig.legend(handles=handles, loc='outside lower center', ncols=min(3, len(handles)), frameon=False)
+    fig.suptitle('Core-v2 baselines · 100 epochs')
     fig.savefig(output, dpi=170)
     plt.close(fig)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--approval', type=Path, required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument('--approval', type=Path)
+    source.add_argument('--historical-f03', action='store_true',
+                        help='rebuild F-03 baseline tables from archived core-v1 files')
     parser.add_argument('--evaluation-root', type=Path, default=PREDICTION_ROOT)
     parser.add_argument('--training-root', type=Path, default=CHECKPOINT_ROOT)
     parser.add_argument('--output', type=Path, default=Path('report/core_v2/tables'))
     args = parser.parse_args(argv)
+    if args.historical_f03:
+        tables = f03_tables(historical_f03_runs())
+        args.output.mkdir(parents=True, exist_ok=True)
+        for name, table in tables.items():
+            table.to_csv(args.output / f'f03_v1_{name}.csv', index=False)
+        print('Verified F-03 historical baseline: three paired seeds at 40 epochs')
+        return 0
     approved = verify_approval(args.approval)
     rows, histories = read_matrix(approved['runs'], args.evaluation_root, args.training_root, args.approval)
     tables = aggregate_results(rows)
+    comparison = f03_tables(historical_f03_runs(), tables['run_metrics'])
+    tables.update({f'f03_{name}': table for name, table in comparison.items()})
     args.output.mkdir(parents=True, exist_ok=True)
     for name, table in {**tables, 'conditions': rows, 'history': histories}.items():
         table.to_csv(args.output / f'{name}.csv', index=False)
