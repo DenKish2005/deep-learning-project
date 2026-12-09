@@ -62,12 +62,16 @@ flowchart LR
 
 Для darkening исходный запас до 100% был меньше. После деления на headroom выигрыш от noise всё ещё выше. На 1 024 validation ID отношение высокой к низкой спектральной энергии у noise s5 выросло с 0,076 до 0,567, у blur s5 упало до 0,000006, у darkening s5 осталось 0,076 при снижении DC. После sham accuracy осталась прежней. На noise s5 low-pass изменил accuracy Clean на +19,73 п. п., Robust на −4,98 п. п. Коррекция яркости на darkening s5 дала +12,60 и +7,13 п. п. соответственно. Эффекты относятся к этим фильтрам и историческим весам. Разная сила искажений, один split и один seed в probe ограничивают интерпретацию. [Headroom по seed](tables/f02_v1_headroom.csv) · [График и контрольные вмешательства](figures/f02_fft_controls.png) · [FFT](tables/f02_fft_summary.csv) · [Радиальный спектр](tables/f02_radial_fft.csv) · [Вмешательства](tables/f02_interventions.csv) · [Манифест](manifests/f02_probe.json) · [Yin et al.](https://proceedings.neurips.cc/paper/2019/hash/b05b57f6add810d3b7490866d74c0053-Abstract.html)
 
+На CPU повторно оценены Clean и Robust seed 42, по 16 условий. Из 32 строк с историей совпали 22 хеша входов и 15 счётчиков верных ответов. Все 32 новых NPZ отличаются по SHA-256 от опубликованных хешей. Исходные NPZ отсутствуют, поэтому сравнение logits по ID с ними остаётся открытым. Внутри нового прогона входы Clean и Robust совпали. Из него выбраны 96 примеров для шести условий с уровнями 3 и 5. По каждой из четырёх групп выбраны четыре наименьших исходных ID. [Аудит CPU replay](tables/f02_v1_replay.csv) · [ID, метки и logits примеров](tables/f02_v1_examples.csv) · [Примеры s5](figures/f02_v1_examples.png)
+
 ## Замечания преподавателя
 
 | ID | Свидетельство | Что ещё требуется |
 | --- | --- | --- |
 | F-01 | Три политики LOCO, аудит вероятностей и подготовленный парный evaluator | Утверждённые checkpoint, средние по severity 1–5 и парные разницы по seed. [Агрегатор](../../scripts/aggregate_v2.py) |
-| F-02 | Исторический headroom и validation probe с sham и коррекцией яркости | Парный разбор с утверждённым Full. [План](../../docs/v2/ERROR_ANALYSIS.md) |
+| F-02 | Исторический headroom, парные примеры Clean/Robust v1 и validation probe с контролями | Парный разбор с утверждённым Full. [План](../../docs/v2/ERROR_ANALYSIS.md) |
 | F-03 | Исторический clean gap −0,57 п. п. после 40 эпох | Новые M01/M02 по 100 эпох, выбранные эпохи и clean gap. [Исторические кривые](../core_v1/figures/core-training-validation.png) |
 
 До сдачи предстоит подтвердить рубрику, срок, GPU-бюджет, роли и правила использования ИИ. После оценки отдельный участник сверяет исходные ID, targets и хеши входов, сравнивает предсказания и logits, а затем открывает отчёт и слайды на другом устройстве. [Воспроизведение](../../docs/v2/REPRODUCIBILITY.md) · [Решения](../../docs/v2/DECISIONS.md)
+
+[Манифест публикации и SHA-256](manifests/publication.json)

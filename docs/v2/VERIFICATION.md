@@ -26,3 +26,13 @@ git diff --check
 ```
 
 Финальный test core-v2 оставлен за согласованной серией. Расширения CIFAR-10-C, AugMix и калибровка ждут бюджета после P0.
+
+## Исторический CPU replay
+
+Повторная оценка архивных v1 checkpoint выполнялась отдельно для Clean и Robust seed 42 с `OMP_NUM_THREADS=1` и `MKL_NUM_THREADS=1`. SHA-256 checkpoint и новых NPZ, а также идентификаторы среды приведены в CSV. Код evaluator был зафиксирован в `2043fef`. Локальные NPZ лежат в `tmp/v2-f02-replay/predictions/`. [Сверка новых и опубликованных хешей](../../report/core_v2/tables/f02_v1_replay.csv)
+
+```powershell
+& $v2Python -m src.evaluate --checkpoint outputs/checkpoints/core-v1/core-v1-clean_cnn-s42-20abe0df/best.pt --config outputs/checkpoints/core-v1/core-v1-clean_cnn-s42-20abe0df/config_resolved.yaml --output-dir tmp/v2-f02-replay --device cpu --resume
+& $v2Python -m src.evaluate --checkpoint outputs/checkpoints/core-v1/core-v1-robust_cnn-s42-52bf0744/best.pt --config outputs/checkpoints/core-v1/core-v1-robust_cnn-s42-52bf0744/config_resolved.yaml --output-dir tmp/v2-f02-replay --device cpu --resume
+& $v2Python -m scripts.analyze_f02 --replay-root tmp/v2-f02-replay --figures
+```
