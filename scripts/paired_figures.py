@@ -41,7 +41,8 @@ def _prediction(row, prefix):
     return f'{CLASSES[label]} {confidence:.0%}'
 
 
-def render_example_sheets(examples, dataset, destination, *, title, models, normalization=None):
+def render_example_sheets(examples, dataset, destination, *, title, models, normalization=None,
+                          conditions=None, input_notes=None):
     import matplotlib
 
     matplotlib.use('Agg')
@@ -50,12 +51,13 @@ def render_example_sheets(examples, dataset, destination, *, title, models, norm
     grouped = defaultdict(list)
     for row in examples:
         grouped[row['condition'], row['group']].append(row)
-    conditions = [condition for condition in build_conditions()
-                  if condition['severity'] in F02_SEVERITIES]
+    if conditions is None:
+        conditions = [condition for condition in build_conditions()
+                      if condition['severity'] in F02_SEVERITIES]
     keys = {(f"{condition['corruption']}-s{condition['severity']}", group)
             for condition in conditions for group in F02_GROUPS}
     if grouped.keys() != keys:
-        raise ValueError('F-02 examples must cover all six conditions and four groups')
+        raise ValueError('F-02 examples must cover every requested condition and all four groups')
 
     # Verify all image pairs before writing any sheets.
     tiles = {}
@@ -90,6 +92,8 @@ def render_example_sheets(examples, dataset, destination, *, title, models, norm
         fig.text(.12, .923, f'{title}  |  Original / corrupted  |  {models[0]} → {models[1]}',
                  fontsize=10)
         fig.text(.12, .895, 'Percentages are softmax scores for the predicted classes.', fontsize=9)
+        if input_notes is not None:
+            fig.text(.12, .867, input_notes[name], fontsize=9)
         try:
             for group, panels in zip(F02_GROUPS, axes, strict=True):
                 count = grouped[name, group][0]['group_size']

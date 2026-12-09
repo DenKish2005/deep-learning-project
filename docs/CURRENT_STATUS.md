@@ -1,5 +1,17 @@
 # CURRENT PROJECT STATUS
 
+## F-02 original V1 examples — 10.12.2026
+
+The seed-42 analysis verified 12 original prediction archives for Clean CNN and
+Robust CNN at severities 3 and 5. It produced six panels and 96 examples. The
+reconstructed normalized inputs matched the published condition hashes for all
+six conditions. Under severe noise, Robust fixed 4,157 Clean CNN mistakes and
+introduced 426 new ones. Under severe darkening, it fixed 1,240 and introduced
+531. These counts describe seed 42 at severity 5. The all-seed family results
+are in the [core results](../report/core_results.md).
+
+[Local outputs and reproduction command](REPRODUCIBILITY.md#f-02-examples-from-original-v1-predictions).
+
 ## Core experiment — 26.11.2026
 
 All six core runs finished 40 epochs with 14,080 optimizer updates each.
@@ -11,8 +23,8 @@ configs, environments, and original manifests are in the
 Across the three paired seeds, Robust CNN improved mean corrupted accuracy by
 21.91 percentage points and reduced clean accuracy by 0.57 percentage points.
 See the [results, tables, and figures](../report/core_results.md). The formal
-pre-test sign-off has no recorded approval. Independent replay, indexed failure
-examples, and report review remain open.
+pre-test sign-off has no recorded approval. Independent replay and report review
+remain open.
 
 ## Per-class analysis — 26.11.2026 · local count verification complete
 
@@ -21,9 +33,9 @@ recall drops, paired changes and common misclassifications for both models and
 all three seeds. Figures 07 and 08 are exported as PNG/PDF, including the
 preselected seed-42 confusion panel. All 96 matrices match the saved test class
 counts; 960 recalls, six aggregate summaries and six checkpoint hashes pass
-verification. Seven focused tests pass. The original logits are absent from
-this checkout, so individual failure IDs and a new logits replay are not part
-of this check. Independent human review and formal acceptance remain open.
+verification. Seven focused tests pass. The original logits were unavailable to
+this check. The December 10 F-02 entry above records the later use of the original
+files. Independent human review and formal acceptance remain open.
 
 ## EVAL-004 — 26.11.2026 · local core evaluation complete
 

@@ -446,6 +446,37 @@ separate smoke and scientific review gates. The [figure requirements](FINAL_DELI
 track the remaining results plots. The current plotting CLI renders the
 train-only corruption grid.
 
+### F-02 examples from original V1 predictions
+
+From the repository root, use the local CIFAR-10 files, the tracked normalization,
+the [published V1 results table](../report/core_v1/raw_results.csv), and the original
+archives at the paths in its `predictions_path` column. Generate the figures on
+CPU with the following command. Choose a fresh `--output` directory for each run.
+
+```bash
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -m scripts.analyze_f02 --original --output tmp/f02-original-rebuilt
+```
+
+The December 10 run took 12.34 seconds. It saved six panels in `figures/`,
+96 examples in `examples.csv`, and the provenance record in `provenance.json`
+under the Git-ignored directory `tmp/f02-original-20261210/`. Each condition
+covers all 10,000 test IDs. The CSV records the first four IDs in each group
+and the logits from the original archives. The provenance record lists the
+command, source and output hashes, and reconstructed input hash for each
+condition. All six normalized-input condition hashes matched. If a future run
+produces a mismatch, its panel marks the images as illustrative. The predicted
+labels and scores still come from the verified original archives.
+
+For a timing trial, add `--condition gaussian_blur-s5`. The local one-panel run
+took 7.22 seconds. The 26 focused tests for the original-prediction reader and
+the V1/V2 evaluation workflows passed. A separate check exercised the replay
+reader with 32 known-identical evaluation files using the original local
+archive as the fixture.
+
+The CPU replay files and their publication manifest describe Git revision
+`a843a1a`. Use that revision when verifying the archived publication hashes for
+the two scripts extended by the original-prediction workflow.
+
 ## Provenance и verification
 
 ### Local synthetic run records (REPRO-001)
