@@ -477,6 +477,71 @@ The CPU replay files and their publication manifest describe Git revision
 `a843a1a`. Use that revision when verifying the archived publication hashes for
 the two scripts extended by the original-prediction workflow.
 
+### RobustNet V2 local GPU pilots
+
+The December 10 subset trial used an RTX 4060 Ti with driver 595.112.07,
+Python 3.14.4, and PyTorch 2.9.0+cu126. The exact commands and approval
+checkpoint are in the [RTX 4060 Ti pilot plan](v2/RTX_4060_TI_PILOT_PLAN.md).
+The Git-ignored directory `tmp/v2-4060-ti.XUc48i/` contains `preflight.json`,
+`full-plan.json` (a dry run), `subset-plan.json`, the verified pilot artifacts
+in `subset/`, and `subset.log`.
+
+The four-run subset queue took 10.28 seconds. To estimate the next stage, sum
+each model's measured training seconds at 16 updates multiplied by `352 / 16`
+and validation seconds at 512 images multiplied by `5,000 / 512`. Add 7.70
+seconds for the measured setup and checkpoint overhead across the queue. The
+result is 63.2 seconds, with a 45–80 second planning range based on a 25%
+allowance on the scaled epoch times. The per-model timings and source hashes
+are in `subset-estimate.json` in the same directory. The timings include the
+initial CUDA work, so the first run can carry more startup cost.
+
+The approved full-epoch queue took 49.78 seconds, including startup and
+checkpoint writes. The separate `--verify-only` check passed all four runs in
+1.84 seconds. Each run used 45,000 training images, 5,000 validation images,
+and 352 optimizer updates. The timed validation benchmark finished in 5.83 seconds.
+
+| Variant | Train, s | Validation, s | Epoch, s | Peak allocated GPU memory, MiB |
+| --- | ---: | ---: | ---: | ---: |
+| M01 Clean | 5.42 | 0.24 | 5.66 | 324 |
+| M02 Robust | 8.99 | 0.24 | 9.22 | 328 |
+| M03 paired baseline | 12.70 | 0.23 | 12.93 | 586 |
+| M08 Full RobustNet V2 | 14.12 | 0.25 | 14.37 | 662 |
+
+| Proposed queue | Training GPU-hours | Evaluation wall hours | Total on one GPU | Total with 25% planning headroom |
+| --- | ---: | ---: | ---: | ---: |
+| 24 runs | 8.07 | 0.15 | 8.22 h | 10.27 h |
+| 51 runs, provisional | 16.42 | 0.32 | 16.74 h | 20.92 h |
+
+Training estimates scale each measured epoch to 100 epochs. Runs that hold out
+one corruption family use the measured time of their corresponding full-policy
+model. For the unmeasured M04 and M05 variants, scale the local M03 time by each
+variant's published laptop epoch-time ratio to M03. Apply the same method using
+M08 for M06 and M07. Using the local proxy times directly would give 17.20
+GPU-hours of training for the 51-run queue.
+
+Evaluation estimates use throughput on 512 frozen validation IDs at batch size
+256. Use M01 for single-view CompactCNN variants, M03 for paired non-adaptive
+variants, and M08 for adaptive variants. Scale clean throughput to 10,000
+images and each severity-3 corruption throughput to five conditions of 10,000
+images. This estimates the evaluation pipeline from validation data.
+
+The planning headroom is an allowance. Later-epoch performance, full prediction
+file writes, aggregation, retries, job gaps, and independent replay were outside
+the timings. All pilots and throughput measurements used training and validation
+data. The 100-epoch runs require separate team approval.
+
+The same local directory contains the four checkpoints and histories in `full/`,
+the original pilot logs, and `validation-benchmark.json`. Recompute the estimates
+from those files and the published queue plans from the repository root.
+
+```bash
+.venv/bin/python tmp/v2-4060-ti.XUc48i/estimate_budget.py
+```
+
+The script writes `local-full-pilots.csv`, `local-queue-budget.csv`, and
+`local-budget-summary.json` in that Git-ignored directory. The summary records
+input hashes, the elapsed times, and the proxy choices.
+
 ## Provenance и verification
 
 ### Local synthetic run records (REPRO-001)

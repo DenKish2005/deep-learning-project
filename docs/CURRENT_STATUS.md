@@ -1,5 +1,21 @@
 # CURRENT PROJECT STATUS
 
+## RobustNet V2 local GPU pilots — 10.12.2026
+
+Four one-epoch pilots on the RTX 4060 Ti (M01, M02, M03, M08) took 49.78 seconds
+in total. Each verified 45,000 training images, 5,000 validation images, and
+352 optimizer updates. Individual epochs took 5.66–14.37 seconds, with peak
+allocated GPU memory of 324–662 MiB. The validation benchmark used 512 images
+for each measured condition.
+
+The 24-run queue projects to 8.07 GPU-hours of training and 0.15 hours of
+evaluation. The 51-run queue projects to 16.42 GPU-hours and 0.32 hours
+respectively. Its four unmeasured variants use proxy timings. Both projections
+use one-epoch measurements, and the 100-epoch runs still need team approval.
+
+[Pilot plan](v2/RTX_4060_TI_PILOT_PLAN.md) ·
+[Measurements, assumptions, and reproduction](REPRODUCIBILITY.md#robustnet-v2-local-gpu-pilots).
+
 ## F-02 original V1 examples — 10.12.2026
 
 The seed-42 analysis verified 12 original prediction archives for Clean CNN and
