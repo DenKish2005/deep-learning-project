@@ -23,6 +23,10 @@ from **55.64% to 77.55%**. Clean test accuracy went from **87.17% to 86.60%**.
 See the [results and figures](report/core_results.md), the
 [six trained models](outputs/checkpoints/core-v1/README.md), and the
 [training and evaluation commands](docs/REPRODUCIBILITY.md#core-training-and-evaluation).
+
+The [RobustNet V2 implementation checklist](docs/v2/IMPLEMENTATION_CHECKLIST.md)
+covers the proposed follow-up experiments, acceptance checks, and submission.
+
 Official CIFAR-10 is downloaded and verified locally: 50000 train / 10000 test,
 RGB32×32, all archive/file checksums and class counts pass. Historical ROBUST-001 checks:
 914 offline tests pass (19 opt-in tests skipped); separately 6 actual checks pass
