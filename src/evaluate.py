@@ -63,6 +63,7 @@ class EvaluationResult:
     indices: np.ndarray
     targets: np.ndarray
     logits: np.ndarray
+    input_hashes: np.ndarray | None = None
 
 
 def _condition(corruption: str, severity: int) -> dict:
@@ -110,9 +111,9 @@ def _check_batch(images: torch.Tensor, targets: torch.Tensor, indices: torch.Ten
 
 
 def _condition_hash(condition: dict, provenance: EvaluationProvenance, indices: np.ndarray,
-                    targets: np.ndarray, image_digests: list[bytes]) -> str:
+                    targets: np.ndarray, image_digests: list[bytes], *, include_raw=False) -> str:
     metadata = {
-        'version': 'cifar10-evaluation-input-v1',
+        'version': 'cifar10-evaluation-input-v2' if include_raw else 'cifar10-evaluation-input-v1',
         'dataset': provenance.dataset,
         'namespace': _TEST_NAMESPACE,
         'condition': condition,
@@ -132,7 +133,7 @@ def evaluate_condition(model: nn.Module, batches: Iterable[Sequence[torch.Tensor
                        condition: dict, *, normalization: dict,
                        expected_indices: Sequence[int] | np.ndarray, provenance: EvaluationProvenance,
                        device: str | torch.device = 'cpu',
-                       profile: str = 'synthetic') -> EvaluationResult:
+                       profile: str = 'synthetic', include_raw: bool = False) -> EvaluationResult:
     """Evaluate raw (NCHW uint8 images, int64 targets, int64 original IDs) batches.
 
     The caller supplies the model and the expected test IDs. This entry point
@@ -160,7 +161,7 @@ def evaluate_condition(model: nn.Module, batches: Iterable[Sequence[torch.Tensor
 
     for images, targets, indices in batches:
         _check_batch(images, targets, indices)
-        normalized = []
+        normalized, raw = [], []
         batch_positions = []
         pixels = images.to(torch.float32).div_(255.0)
         for pixel, original_id in zip(pixels, indices.tolist(), strict=True):
@@ -172,16 +173,23 @@ def evaluate_condition(model: nn.Module, batches: Iterable[Sequence[torch.Tensor
             seen[position] = True
             generator = (keyed_test_generator(original_id, namespace=_TEST_NAMESPACE)
                          if corruption == 'gaussian_noise' else None)
-            image = (apply_corruption(pixel, corruption, severity, generator) - mean) / std
+            corrupted = apply_corruption(pixel, corruption, severity, generator)
+            image = (corrupted - mean) / std
             image_bytes = image.numpy().astype('<f4', copy=False).tobytes()
-            image_digests[position] = hashlib.sha256(image_bytes).digest()
+            digest = hashlib.sha256()
+            if include_raw:
+                digest.update(corrupted.numpy().astype('<f4', copy=False).tobytes())
+                raw.append(corrupted)
+            digest.update(image_bytes)
+            image_digests[position] = digest.digest()
             normalized.append(image)
             batch_positions.append(position)
 
         inputs = torch.stack(normalized)
         if not torch.isfinite(inputs).all():
             raise ValueError('normalized inputs must be finite')
-        logits = model(inputs.to(device))
+        logits = (model(torch.stack(raw).to(device), inputs.to(device))
+                  if include_raw else model(inputs.to(device)))
         if (not isinstance(logits, torch.Tensor) or logits.layout != torch.strided
                 or not logits.is_floating_point() or logits.shape != (len(images), len(CLASSES))):
             raise ValueError('model must return floating-point logits shaped [N, 10]')
@@ -205,14 +213,17 @@ def evaluate_condition(model: nn.Module, batches: Iterable[Sequence[torch.Tensor
         'loss': loss.item(),
         'per_class_accuracy': metrics['per_class_accuracy'].tolist(),
         'confusion_matrix': metrics['confusion_matrix'].tolist(),
-        'condition_hash': _condition_hash(canonical, provenance, ordered_ids, targets_by_id, image_digests),
+        'condition_hash': _condition_hash(canonical, provenance, ordered_ids, targets_by_id, image_digests,
+                                          include_raw=include_raw),
         'eval_seed': _EVAL_SEED,
         'duration_seconds': perf_counter() - started,
     }
-    return EvaluationResult(summary, ordered_ids, targets_by_id, logits_by_id)
+    hashes = np.asarray([digest.hex().encode('ascii') for digest in image_digests], dtype='S64') if include_raw else None
+    return EvaluationResult(summary, ordered_ids, targets_by_id, logits_by_id, hashes)
 
 
-def save_predictions(path: Path, indices: np.ndarray, targets: np.ndarray, logits: np.ndarray) -> None:
+def save_predictions(path: Path, indices: np.ndarray, targets: np.ndarray, logits: np.ndarray, *,
+                     input_hashes: np.ndarray | None = None) -> None:
     """Write one NPZ with aligned, sorted original IDs; reject existing files."""
     if (indices.dtype != np.int64 or not np.array_equal(indices, _ordered_ids(indices))
             or targets.dtype != np.int64 or targets.shape != indices.shape
@@ -224,7 +235,12 @@ def save_predictions(path: Path, indices: np.ndarray, targets: np.ndarray, logit
     path.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix='.evaluation-', dir=path.parent) as temporary:
         staged = Path(temporary) / 'predictions.npz'
-        np.savez_compressed(staged, indices=indices, targets=targets, logits=logits)
+        arrays = dict(indices=indices, targets=targets, logits=logits)
+        if input_hashes is not None:
+            if input_hashes.dtype != np.dtype('S64') or input_hashes.shape != indices.shape:
+                raise ValueError('input_hashes must be one ASCII SHA-256 per ID')
+            arrays['input_hashes'] = input_hashes
+        np.savez_compressed(staged, **arrays)
         os.link(staged, path)
 
 

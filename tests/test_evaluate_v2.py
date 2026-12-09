@@ -1,0 +1,99 @@
+import json
+
+import numpy as np
+import pandas as pd
+import pytest
+import torch
+from torch import nn
+
+from scripts.aggregate_v2 import aggregate_results
+from scripts.analyze_paired import compare_inputs, paired_groups, replay_differences
+from scripts.run_v2 import build_plan, plan_record
+from src.evaluate import EvaluationProvenance, build_conditions, evaluate_condition
+from src.evaluate_v2 import read_condition, write_condition
+from src.data import compute_normalization
+from src.utils import sha256_file
+
+
+class FlatLogits(nn.Module):
+    def forward(self, raw, norm):
+        assert raw.shape == norm.shape
+        return torch.zeros((len(norm), 10), device=norm.device)
+
+
+def test_t07_condition_metrics_and_per_id_hashes(tmp_path):
+    torch.manual_seed(23)
+    data = torch.randint(0, 256, (10, 3, 32, 32), dtype=torch.uint8)
+    ids = torch.arange(10)
+    y = torch.arange(10)
+    stats = compute_normalization(data.permute(0, 2, 3, 1).numpy(), ids.numpy())
+    condition = build_conditions()[5]
+    digest = 'b' * 64
+    provenance = EvaluationProvenance('fake', 'test', 42, 'CIFAR-10', digest, digest, digest,
+                                      digest, 'git', 'env')
+    options = {'normalization': stats, 'expected_indices': ids.numpy(), 'provenance': provenance,
+               'include_raw': True}
+    rows = [(data[:4], y[:4], ids[:4]), (data[4:], y[4:], ids[4:])]
+    first = evaluate_condition(FlatLogits(), rows, condition, **options)
+    second = evaluate_condition(FlatLogits(), reversed(rows), condition, **options)
+    write_condition(tmp_path / 'a', first)
+    write_condition(tmp_path / 'b', second)
+    a = read_condition(tmp_path / 'a', condition, ids.numpy())
+    b = read_condition(tmp_path / 'b', condition, ids.numpy())
+    compare_inputs(a, b)
+    assert replay_differences(a, b, atol=0, rtol=0)['max_absolute_logit_difference'] == 0
+    assert a[0]['accuracy'] == .1 and a[0]['macro_f1'] == pytest.approx(1 / 55)
+    assert sum(a[0]['confusion_matrix'][0]) == 1
+    assert a[4].dtype == np.dtype('S64')
+    with pytest.raises(ValueError, match='duplicate'):
+        evaluate_condition(FlatLogits(), rows + rows, condition, **options)
+    with pytest.raises(ValueError, match='missing'):
+        evaluate_condition(FlatLogits(), rows[:1], condition, **options)
+    changed = data.clone()
+    changed[0].zero_()
+    mismatch = evaluate_condition(FlatLogits(), [(changed, y, ids)], condition, **options)
+    write_condition(tmp_path / 'different', mismatch)
+    with pytest.raises(ValueError, match='different inputs'):
+        compare_inputs(a, read_condition(tmp_path / 'different', condition, ids.numpy()))
+    summary_path = tmp_path / 'a' / 'summary.json'
+    summary = json.loads(summary_path.read_text(encoding='utf-8'))
+    summary['accuracy'] = .5
+    summary_path.write_text(json.dumps(summary), encoding='utf-8')
+    with pytest.raises(ValueError, match='cannot be reconstructed'):
+        read_condition(tmp_path / 'a', condition, ids.numpy())
+    assert sha256_file(tmp_path / 'a' / 'predictions.npz') == a[0]['predictions_sha256']
+
+
+def test_t08_p0_matrix_coverage_and_statistics():
+    plan = build_plan()
+    assert len(plan) == plan_record(plan)['training_runs'] == 51
+    assert plan_record(plan)['evaluation_rows'] == 816
+    with pytest.raises(ValueError, match='duplicate'):
+        build_plan(variants=['M08', 'M08'])
+    rows = []
+    for cfg in plan:
+        variant, seed = cfg['variant'], cfg['seed']
+        acc = .5 + ({42: .01, 123: .02, 2026: .03}[seed] if variant in ('L03', 'L06', 'L09') else 0)
+        for condition in build_conditions():
+            rows.append({**condition, 'variant': variant, 'seed': seed, 'accuracy': acc,
+                         'macro_f1': acc, 'best_epoch': 100})
+    frame = pd.DataFrame(rows)
+    table = aggregate_results(frame)
+    assert len(table['loco_transfer']) == 81
+    assert table['primary_overall']['mean_pp'].item() == pytest.approx(2.)
+    assert table['primary_overall']['sample_sd_pp'].item() == pytest.approx(1.)
+    assert table['primary_overall']['n_pairs'].item() == 9
+    with pytest.raises(ValueError, match='incomplete'):
+        aggregate_results(frame.iloc[:-1])
+    with pytest.raises(ValueError, match='duplicate'):
+        aggregate_results(pd.concat([frame, frame.iloc[:1]]))
+
+
+def test_paired_groups_follow_original_ids():
+    ids = np.array([20, 1, 12, 0])
+    targets = np.zeros(4, dtype=int)
+    baseline = np.eye(10)[[1, 0, 1, 0]]
+    full = np.eye(10)[[0, 1, 1, 0]]
+    groups = paired_groups(ids, targets, baseline, full)
+    assert [(row['id'], row['group']) for row in groups] == [
+        (0, 'both_correct'), (1, 'harmed'), (12, 'both_wrong'), (20, 'corrected')]
