@@ -752,8 +752,7 @@ class IndexedCIFAR10(Dataset):
     def __len__(self):
         return len(self.indices)
 
-    def __getitem__(self, position):
-        original_index = int(self.indices[position])
+    def _raw_view(self, original_index):
         image = torch.from_numpy(self.base.data[original_index].copy()).permute(2, 0, 1)
         if self.mode == 'train':
             geometry = torch.Generator().manual_seed(stable_seed(
@@ -763,7 +762,11 @@ class IndexedCIFAR10(Dataset):
             image = image[:, top:top + 32, left:left + 32]
             if torch.rand((), generator=geometry).item() < 0.5:
                 image = image.flip(-1)
-        image = image.to(dtype=torch.float32).div(255.0).contiguous()
+        return image.to(dtype=torch.float32).div(255.0).contiguous()
+
+    def __getitem__(self, position):
+        original_index = int(self.indices[position])
+        image = self._raw_view(original_index)
         if self.policy is not None:
             generator = torch.Generator().manual_seed(stable_seed(
                 self.run_seed, self.epoch, original_index, 'train_corruption'))
