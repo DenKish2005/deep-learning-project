@@ -1,5 +1,6 @@
 import csv
 import json
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
@@ -10,6 +11,7 @@ from torch import nn
 from scripts.aggregate_v2 import aggregate_results
 from scripts import analyze_paired
 from scripts.analyze_paired import compare_inputs, paired_groups, replay_differences
+from scripts.paired_figures import example_pixels
 from scripts.run_v2 import build_plan, plan_record
 from src import evaluate_v2
 from src.adaptive_model import make_model
@@ -49,6 +51,14 @@ def test_t07_condition_metrics_and_per_id_hashes(tmp_path):
     assert a[0]['accuracy'] == .1 and a[0]['macro_f1'] == pytest.approx(1 / 55)
     assert sum(a[0]['confusion_matrix'][0]) == 1
     assert a[4].dtype == np.dtype('S64')
+    source = SimpleNamespace(data=data.permute(0, 2, 3, 1).numpy(), targets=y.tolist())
+    row = {'id': 3, 'target': 3, 'condition': 'gaussian_noise-s5',
+           'input_sha256': a[4][3].decode('ascii')}
+    original, corrupted = example_pixels(source, row, condition, normalization=stats)
+    assert np.array_equal(original, source.data[3].astype(np.float32) / 255.)
+    assert not np.array_equal(original, corrupted)
+    with pytest.raises(ValueError, match='input hash differs'):
+        example_pixels(source, {**row, 'input_sha256': digest}, condition, normalization=stats)
     with pytest.raises(ValueError, match='duplicate'):
         evaluate_condition(FlatLogits(), rows + rows, condition, **options)
     with pytest.raises(ValueError, match='missing'):
@@ -121,6 +131,25 @@ def test_paired_groups_follow_original_ids():
     groups = paired_groups(ids, targets, baseline, full)
     assert [(row['id'], row['group']) for row in groups] == [
         (0, 'both_correct'), (1, 'harmed'), (12, 'both_wrong'), (20, 'corrected')]
+
+
+def test_f02_figure_provenance_rejects_changed_summary(tmp_path):
+    directory = tmp_path / 'approved'
+    folder = directory / 'gaussian_noise-s5'
+    folder.mkdir(parents=True)
+    summary = {'profile': 'core', 'run_id': 'approved', 'checkpoint_sha256': 'c' * 64,
+               'config_hash': 'b' * 64, 'predictions_sha256': 'd' * 64,
+               'normalization_hash': analyze_paired.DATASET['normalization_sha256']}
+    path = folder / 'summary.json'
+    path.write_text(json.dumps(summary), encoding='utf-8')
+    manifest = {'run_id': summary['run_id'], 'checkpoint_sha256': summary['checkpoint_sha256'],
+                'artifacts': {folder.name: {'summary.json': sha256_file(path),
+                                            'predictions.npz': summary['predictions_sha256']}}}
+    source = directory, manifest, summary['config_hash']
+    analyze_paired._verify_figure_provenance(source, folder.name, summary)
+    path.write_text('{}', encoding='utf-8')
+    with pytest.raises(ValueError, match='inconsistent evaluation provenance'):
+        analyze_paired._verify_figure_provenance(source, folder.name, summary)
 
 
 def test_replay_cli_exports_only_mismatches_by_original_id(tmp_path, monkeypatch):

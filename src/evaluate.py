@@ -110,6 +110,20 @@ def _check_batch(images: torch.Tensor, targets: torch.Tensor, indices: torch.Ten
         raise ValueError('targets contain an invalid CIFAR-10 class ID')
 
 
+def _apply_test_corruption(pixel, original_id, corruption, severity):
+    generator = (keyed_test_generator(original_id, namespace=_TEST_NAMESPACE)
+                 if corruption == 'gaussian_noise' else None)
+    return apply_corruption(pixel, corruption, severity, generator)
+
+
+def _input_digest(corrupted, normalized, *, include_raw=False):
+    digest = hashlib.sha256()
+    if include_raw:
+        digest.update(corrupted.numpy().astype('<f4', copy=False).tobytes())
+    digest.update(normalized.numpy().astype('<f4', copy=False).tobytes())
+    return digest.digest()
+
+
 def _condition_hash(condition: dict, provenance: EvaluationProvenance, indices: np.ndarray,
                     targets: np.ndarray, image_digests: list[bytes], *, include_raw=False) -> str:
     metadata = {
@@ -171,17 +185,11 @@ def evaluate_condition(model: nn.Module, batches: Iterable[Sequence[torch.Tensor
             if seen[position]:
                 raise ValueError(f'duplicate original test ID {original_id}')
             seen[position] = True
-            generator = (keyed_test_generator(original_id, namespace=_TEST_NAMESPACE)
-                         if corruption == 'gaussian_noise' else None)
-            corrupted = apply_corruption(pixel, corruption, severity, generator)
+            corrupted = _apply_test_corruption(pixel, original_id, corruption, severity)
             image = (corrupted - mean) / std
-            image_bytes = image.numpy().astype('<f4', copy=False).tobytes()
-            digest = hashlib.sha256()
             if include_raw:
-                digest.update(corrupted.numpy().astype('<f4', copy=False).tobytes())
                 raw.append(corrupted)
-            digest.update(image_bytes)
-            image_digests[position] = digest.digest()
+            image_digests[position] = _input_digest(corrupted, image, include_raw=include_raw)
             normalized.append(image)
             batch_positions.append(position)
 

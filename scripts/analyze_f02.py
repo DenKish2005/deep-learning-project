@@ -9,7 +9,9 @@ import numpy as np
 import pandas as pd
 
 from scripts.analyze_paired import paired_groups
+from scripts.paired_figures import F02_GROUPS, F02_SEVERITIES, example_pixels, render_example_sheets
 from src.corruption_policy_v2 import FAMILIES
+from src.data import CLASSES, load_cifar10
 from src.utils import sha256_file
 
 
@@ -69,7 +71,7 @@ def audit_replay(replay, source=SOURCE):
             'n_correct_delta': recorded['n_correct'] - int(row['n_correct']),
             'original_environment_id': row['environment_id'], 'replay_environment_id': recorded['environment_id'],
         })
-        if int(row['severity']) in (3, 5):
+        if int(row['severity']) in F02_SEVERITIES:
             with np.load(rebuilt, allow_pickle=False) as npz:
                 predictions[condition, row['model_name']] = (
                     recorded['condition_hash'], npz['indices'], npz['targets'], npz['logits'])
@@ -81,24 +83,19 @@ def audit_replay(replay, source=SOURCE):
                 or not np.array_equal(ids, np.arange(10000))):
             raise ValueError(f'nonmatching replay inputs for {condition}')
         groups = paired_groups(ids, y, clean, robust)
-        for group in ('corrected', 'harmed', 'both_wrong', 'both_correct'):
+        for group in F02_GROUPS:
             members = [row for row in groups if row['group'] == group]
             examples.extend({'condition': condition, 'group_size': len(members), **row}
                             for row in members[:4] or [{'group': group}])
     return pd.DataFrame(evidence), pd.DataFrame(examples)
 
 
-def plot_examples(examples, figure_path):
+def plot_examples(examples, figure_path, base):
     import matplotlib
 
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    import torch
 
-    from src.corruptions import apply_corruption, keyed_test_generator
-    from src.data import CLASSES, load_cifar10
-
-    base = load_cifar10(Path('data/raw'), train=False)
     figure, axes = plt.subplots(3, 4, figsize=(10.8, 8.7), layout='constrained')
     for i, (family, label) in enumerate(zip(FAMILIES, ('Noise', 'Blur', 'Darkening'), strict=True)):
         condition = f'{family}-s5'
@@ -112,15 +109,12 @@ def plot_examples(examples, figure_path):
                 continue
             row = rows.iloc[0]
             original_id = int(row['id'])
-            raw = torch.from_numpy(base.data[original_id].copy()).permute(2, 0, 1).float().div_(255.)
-            generator = keyed_test_generator(original_id, namespace='cifar10-python/original-test') \
-                if family == 'gaussian_noise' else None
-            corrupted = apply_corruption(raw, family, 5, generator)
+            raw, corrupted = example_pixels(base, row, {'corruption': family, 'severity': 5})
             y = CLASSES[int(row['target'])]
             before = CLASSES[int(row['baseline_prediction'])]
             after = CLASSES[int(row['comparison_prediction'])]
-            panels[0].imshow(raw.permute(1, 2, 0), interpolation='nearest')
-            panels[1].imshow(corrupted.permute(1, 2, 0), interpolation='nearest')
+            panels[0].imshow(raw, interpolation='nearest')
+            panels[1].imshow(corrupted, interpolation='nearest')
             panels[0].set_title(f'{label} · {group}\n#{original_id} · true {y}', fontsize=10)
             panels[1].set_title(f's5 · Clean → Robust\n{before} → {after}', fontsize=10)
     figure.suptitle('Core-v1 seed 42, CPU replay. First original ID in each group')
@@ -145,7 +139,11 @@ def main(argv=None):
         evidence.to_csv(args.output / 'f02_v1_replay.csv', index=False)
         examples.to_csv(args.output / 'f02_v1_examples.csv', index=False)
         if args.figures:
-            plot_examples(examples, args.output.parent / 'figures' / 'f02_v1_examples.png')
+            base = load_cifar10(Path('data/raw'), train=False)
+            directory = args.output.parent / 'figures'
+            plot_examples(examples, directory / 'f02_v1_examples.png', base)
+            render_example_sheets(examples.to_dict('records'), base, directory / 'f02_v1_pairs',
+                                  title='Core-v1 CPU replay · seed 42', models=('Clean', 'Robust'))
 
 
 if __name__ == '__main__':
