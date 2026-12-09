@@ -1,0 +1,3 @@
+scope,runs,training_gpu_hours,evaluation_wall_hours
+full-p0,51,100.6055165666706,2.3108714713414953
+reduced-p0,24,47.436171925002185,1.0942571329691713

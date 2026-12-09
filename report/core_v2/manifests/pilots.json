@@ -1,0 +1,940 @@
+{
+  "M01": {
+    "run_id": "core-v2-pilot-M01-s42-4a727d24eedc",
+    "config": {
+      "dataset": {
+        "normalization_path": "data/splits/normalization.json",
+        "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688",
+        "root": "data/raw",
+        "split_path": "data/splits/cifar10_split_v1.npz",
+        "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284"
+      },
+      "loss": {
+        "con": 0.0,
+        "event": 0.0,
+        "sev": 0.0
+      },
+      "model": "compact",
+      "policy": "clean",
+      "profile": "pilot",
+      "runtime": {
+        "device": "cuda",
+        "num_workers": 0
+      },
+      "schema_version": 2,
+      "seed": 42,
+      "training": {
+        "batch_size": 128,
+        "epochs": 1,
+        "lr": 0.001,
+        "train_limit": null,
+        "val_limit": null,
+        "weight_decay": 0.0001
+      },
+      "variant": "M01",
+      "views": 1,
+      "width": 32
+    },
+    "identity": {
+      "backbone_init_sha256": "608070bedf97d2341567e4e0dd39b2aad09cc0f038b4297ce7e05492770c2076",
+      "code_snapshot_sha256": "d55bac5859796cd9a92fac1b048832e09f6f0e3c0697d7cb67cbd642465f2f71",
+      "config_hash": "4a727d24eedcde5533192966f3e6588eb765acfa83626f188e23fab363dd164d",
+      "dataset_sha256": "ca56ac1968b13c96652c0e8b3d23fca0a5f5e99b271b8645b3cacc27836f60bd",
+      "device": "cuda:0",
+      "environment_id": "e74c664c0590aacd73d7a73466b5b14d83c786dfba54c48723624ce7efefa80d",
+      "git_dirty": true,
+      "git_sha": "5107ecbc9b1d497a34c7e95ae07317494e53128a",
+      "init_sha256": "38df84050656325bdc7647df9d880de4369de47beb3a7f5f604888804d9745a9",
+      "model_name": "M01",
+      "normalization_hash": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688",
+      "run_id": "core-v2-pilot-M01-s42-4a727d24eedc",
+      "seed": 42,
+      "split_hash": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284"
+    },
+    "artifacts": {
+      "best.pt": "611e527a1d113c819f9711f0c8bfcb3702e187757dc11d8788870d02b81c772c",
+      "history.csv": "4310dd8d9b89e14604472b421d8c00b71afb6233a58d7688b21a1bfee43e0116",
+      "intent.json": "acaf0d5719098a34f5e89d7e41be7e52e3be25c5fec032047e6ad45320a3838c",
+      "last.pt": "d6875e5927a8abb1cdbacddafb3862ae2e0394e828098ffe7af210ad8c682eaa"
+    },
+    "environment": {
+      "cublas_workspace_config": ":4096:8",
+      "cuda_matmul_fp32_precision": "ieee",
+      "cudnn": 91002,
+      "cudnn_benchmark": false,
+      "cudnn_conv_fp32_precision": "ieee",
+      "cudnn_deterministic": true,
+      "deterministic_algorithms": true,
+      "deterministic_warn_only": false,
+      "device": "cuda:0",
+      "environment_id": "e74c664c0590aacd73d7a73466b5b14d83c786dfba54c48723624ce7efefa80d",
+      "gpu": {
+        "capability": [
+          8,
+          6
+        ],
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "vram_bytes": 6441926656
+      },
+      "machine": "AMD64",
+      "num_workers": 0,
+      "nvidia_driver": [
+        "555.97"
+      ],
+      "os_release": "11",
+      "packages": {
+        "Pillow": "13.0.0",
+        "PyYAML": "6.0.3",
+        "matplotlib": "3.11.2",
+        "numpy": "2.5.4",
+        "pandas": "3.1.0",
+        "pytest": "9.2.0",
+        "scikit-learn": "1.9.1",
+        "torch": "2.9.0+cu126",
+        "torchvision": "0.24.0+cu126",
+        "tqdm": "4.70.1"
+      },
+      "platform": "Windows",
+      "python": "3.12.10",
+      "schema_version": 1,
+      "torch_cuda_build": "12.6",
+      "torch_num_threads": 1
+    },
+    "policy": {
+      "events": [
+        "identity"
+      ],
+      "held_out": null,
+      "probabilities": [
+        1.0
+      ],
+      "validation": "clean"
+    }
+  },
+  "M02": {
+    "run_id": "core-v2-pilot-M02-s42-75d0c448ccca",
+    "config": {
+      "dataset": {
+        "normalization_path": "data/splits/normalization.json",
+        "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688",
+        "root": "data/raw",
+        "split_path": "data/splits/cifar10_split_v1.npz",
+        "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284"
+      },
+      "loss": {
+        "con": 0.0,
+        "event": 0.0,
+        "sev": 0.0
+      },
+      "model": "compact",
+      "policy": "full",
+      "profile": "pilot",
+      "runtime": {
+        "device": "cuda",
+        "num_workers": 0
+      },
+      "schema_version": 2,
+      "seed": 42,
+      "training": {
+        "batch_size": 128,
+        "epochs": 1,
+        "lr": 0.001,
+        "train_limit": null,
+        "val_limit": null,
+        "weight_decay": 0.0001
+      },
+      "variant": "M02",
+      "views": 1,
+      "width": 32
+    },
+    "identity": {
+      "backbone_init_sha256": "608070bedf97d2341567e4e0dd39b2aad09cc0f038b4297ce7e05492770c2076",
+      "code_snapshot_sha256": "7aff626c8a366b0a61a2d7c23f14624c6914c04f609801c02dae93ce28c80921",
+      "config_hash": "75d0c448ccca2a3bd15da1d486da78d3aee24f6e3545bdbaf445a074c55a1771",
+      "dataset_sha256": "ca56ac1968b13c96652c0e8b3d23fca0a5f5e99b271b8645b3cacc27836f60bd",
+      "device": "cuda:0",
+      "environment_id": "e74c664c0590aacd73d7a73466b5b14d83c786dfba54c48723624ce7efefa80d",
+      "git_dirty": true,
+      "git_sha": "5107ecbc9b1d497a34c7e95ae07317494e53128a",
+      "init_sha256": "38df84050656325bdc7647df9d880de4369de47beb3a7f5f604888804d9745a9",
+      "model_name": "M02",
+      "normalization_hash": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688",
+      "run_id": "core-v2-pilot-M02-s42-75d0c448ccca",
+      "seed": 42,
+      "split_hash": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284"
+    },
+    "artifacts": {
+      "best.pt": "d3d4ed3217f1a230c35ec83b13f052822406fca4ea9dd9a43479eb40495b6f55",
+      "history.csv": "225da2b95480ddf97557f04d4683a3bb3dfd576ccf9f8308c6dbb593820643e0",
+      "intent.json": "11af45e299d295f862e41d07151fc4af65ee7c2fa0c5c60f75abd9bba0f85ca2",
+      "last.pt": "a9b9de4be2efc5fda2be0c5da835b496ac7029d1d11015d5355eb31cd6c3e70a"
+    },
+    "environment": {
+      "cublas_workspace_config": ":4096:8",
+      "cuda_matmul_fp32_precision": "ieee",
+      "cudnn": 91002,
+      "cudnn_benchmark": false,
+      "cudnn_conv_fp32_precision": "ieee",
+      "cudnn_deterministic": true,
+      "deterministic_algorithms": true,
+      "deterministic_warn_only": false,
+      "device": "cuda:0",
+      "environment_id": "e74c664c0590aacd73d7a73466b5b14d83c786dfba54c48723624ce7efefa80d",
+      "gpu": {
+        "capability": [
+          8,
+          6
+        ],
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "vram_bytes": 6441926656
+      },
+      "machine": "AMD64",
+      "num_workers": 0,
+      "nvidia_driver": [
+        "555.97"
+      ],
+      "os_release": "11",
+      "packages": {
+        "Pillow": "13.0.0",
+        "PyYAML": "6.0.3",
+        "matplotlib": "3.11.2",
+        "numpy": "2.5.4",
+        "pandas": "3.1.0",
+        "pytest": "9.2.0",
+        "scikit-learn": "1.9.1",
+        "torch": "2.9.0+cu126",
+        "torchvision": "0.24.0+cu126",
+        "tqdm": "4.70.1"
+      },
+      "platform": "Windows",
+      "python": "3.12.10",
+      "schema_version": 1,
+      "torch_cuda_build": "12.6",
+      "torch_num_threads": 1
+    },
+    "policy": {
+      "events": [
+        "identity",
+        "gaussian_noise",
+        "gaussian_blur",
+        "brightness"
+      ],
+      "held_out": null,
+      "probabilities": [
+        0.5,
+        0.17,
+        0.17,
+        0.16
+      ],
+      "validation": "clean"
+    }
+  },
+  "M03": {
+    "run_id": "core-v2-pilot-M03-s42-a0da9125a42b",
+    "config": {
+      "dataset": {
+        "normalization_path": "data/splits/normalization.json",
+        "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688",
+        "root": "data/raw",
+        "split_path": "data/splits/cifar10_split_v1.npz",
+        "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284"
+      },
+      "loss": {
+        "con": 0.0,
+        "event": 0.0,
+        "sev": 0.0
+      },
+      "model": "compact",
+      "policy": "full",
+      "profile": "pilot",
+      "runtime": {
+        "device": "cuda",
+        "num_workers": 0
+      },
+      "schema_version": 2,
+      "seed": 42,
+      "training": {
+        "batch_size": 128,
+        "epochs": 1,
+        "lr": 0.001,
+        "train_limit": null,
+        "val_limit": null,
+        "weight_decay": 0.0001
+      },
+      "variant": "M03",
+      "views": 2,
+      "width": 32
+    },
+    "identity": {
+      "backbone_init_sha256": "608070bedf97d2341567e4e0dd39b2aad09cc0f038b4297ce7e05492770c2076",
+      "code_snapshot_sha256": "3848b430811f71fdd01d2b0d7a2a32301649389fedd6df65313b800f7972cf90",
+      "config_hash": "a0da9125a42ba29ed4ff0dd04fb3d604bffb28cb60aca3cb6d50e72b59a01d48",
+      "dataset_sha256": "ca56ac1968b13c96652c0e8b3d23fca0a5f5e99b271b8645b3cacc27836f60bd",
+      "device": "cuda:0",
+      "environment_id": "e74c664c0590aacd73d7a73466b5b14d83c786dfba54c48723624ce7efefa80d",
+      "git_dirty": true,
+      "git_sha": "5107ecbc9b1d497a34c7e95ae07317494e53128a",
+      "init_sha256": "38df84050656325bdc7647df9d880de4369de47beb3a7f5f604888804d9745a9",
+      "model_name": "M03",
+      "normalization_hash": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688",
+      "run_id": "core-v2-pilot-M03-s42-a0da9125a42b",
+      "seed": 42,
+      "split_hash": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284"
+    },
+    "artifacts": {
+      "best.pt": "1fb3fd05a20088450bf9e768f9e2127e8668e3b21fafaf2c2ae008f575170c19",
+      "history.csv": "e3d323d13c3f1a594d1159b896e2aa824a81280d65c34454c7b69f27055ca2ac",
+      "intent.json": "26d704974281bbb6fafce6250a00e4659fcdc1bf56132b2b081249cd95dda552",
+      "last.pt": "a2cf9a2d7e4586de99063394fef7fd2834c04c7eaa10e093a1489b9a4cdf00f0"
+    },
+    "environment": {
+      "cublas_workspace_config": ":4096:8",
+      "cuda_matmul_fp32_precision": "ieee",
+      "cudnn": 91002,
+      "cudnn_benchmark": false,
+      "cudnn_conv_fp32_precision": "ieee",
+      "cudnn_deterministic": true,
+      "deterministic_algorithms": true,
+      "deterministic_warn_only": false,
+      "device": "cuda:0",
+      "environment_id": "e74c664c0590aacd73d7a73466b5b14d83c786dfba54c48723624ce7efefa80d",
+      "gpu": {
+        "capability": [
+          8,
+          6
+        ],
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "vram_bytes": 6441926656
+      },
+      "machine": "AMD64",
+      "num_workers": 0,
+      "nvidia_driver": [
+        "555.97"
+      ],
+      "os_release": "11",
+      "packages": {
+        "Pillow": "13.0.0",
+        "PyYAML": "6.0.3",
+        "matplotlib": "3.11.2",
+        "numpy": "2.5.4",
+        "pandas": "3.1.0",
+        "pytest": "9.2.0",
+        "scikit-learn": "1.9.1",
+        "torch": "2.9.0+cu126",
+        "torchvision": "0.24.0+cu126",
+        "tqdm": "4.70.1"
+      },
+      "platform": "Windows",
+      "python": "3.12.10",
+      "schema_version": 1,
+      "torch_cuda_build": "12.6",
+      "torch_num_threads": 1
+    },
+    "policy": {
+      "events": [
+        "identity",
+        "gaussian_noise",
+        "gaussian_blur",
+        "brightness"
+      ],
+      "held_out": null,
+      "probabilities": [
+        0.5,
+        0.17,
+        0.17,
+        0.16
+      ],
+      "validation": "clean"
+    }
+  },
+  "M04": {
+    "run_id": "core-v2-pilot-M04-s42-91959ece928b",
+    "config": {
+      "dataset": {
+        "normalization_path": "data/splits/normalization.json",
+        "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688",
+        "root": "data/raw",
+        "split_path": "data/splits/cifar10_split_v1.npz",
+        "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284"
+      },
+      "loss": {
+        "con": 0.0,
+        "event": 0.0,
+        "sev": 0.0
+      },
+      "model": "wide",
+      "policy": "full",
+      "profile": "pilot",
+      "runtime": {
+        "device": "cuda",
+        "num_workers": 0
+      },
+      "schema_version": 2,
+      "seed": 42,
+      "training": {
+        "batch_size": 128,
+        "epochs": 1,
+        "lr": 0.001,
+        "train_limit": null,
+        "val_limit": null,
+        "weight_decay": 0.0001
+      },
+      "variant": "M04",
+      "views": 2,
+      "width": 33
+    },
+    "identity": {
+      "backbone_init_sha256": "3f564a0293e68c9c9503243af8bc662409b7dfc1f5a437d6ce7cac9ee489a5b5",
+      "code_snapshot_sha256": "394eb19189e278aeeca6b8c2a01798004bf41b5a3eec80f18656fd7ca8856f5d",
+      "config_hash": "91959ece928b522259509f760886779c37f170c0f76238d63777bd308104c420",
+      "dataset_sha256": "ca56ac1968b13c96652c0e8b3d23fca0a5f5e99b271b8645b3cacc27836f60bd",
+      "device": "cuda:0",
+      "environment_id": "e74c664c0590aacd73d7a73466b5b14d83c786dfba54c48723624ce7efefa80d",
+      "git_dirty": true,
+      "git_sha": "5107ecbc9b1d497a34c7e95ae07317494e53128a",
+      "init_sha256": "a25c9068716e4753da1dac888d50795aee243b6259026ee14f4096c855e1b260",
+      "model_name": "M04",
+      "normalization_hash": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688",
+      "run_id": "core-v2-pilot-M04-s42-91959ece928b",
+      "seed": 42,
+      "split_hash": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284"
+    },
+    "artifacts": {
+      "best.pt": "30449183c485c272f6f02b2acc548bb7f7faf91be15e28d5e90600fc325e74d9",
+      "history.csv": "34651f8488158f2c580709260d6b248dfda74557c03e58d79b8c2ed98c702973",
+      "intent.json": "6d44a47fc7fed8a083f6f2f1ef32b294e581f4ad8328e8af4b541543166c7a68",
+      "last.pt": "09777ad0d0ebc163164d209c83888f294e8a114748aafd2d24784eab48807d1a"
+    },
+    "environment": {
+      "cublas_workspace_config": ":4096:8",
+      "cuda_matmul_fp32_precision": "ieee",
+      "cudnn": 91002,
+      "cudnn_benchmark": false,
+      "cudnn_conv_fp32_precision": "ieee",
+      "cudnn_deterministic": true,
+      "deterministic_algorithms": true,
+      "deterministic_warn_only": false,
+      "device": "cuda:0",
+      "environment_id": "e74c664c0590aacd73d7a73466b5b14d83c786dfba54c48723624ce7efefa80d",
+      "gpu": {
+        "capability": [
+          8,
+          6
+        ],
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "vram_bytes": 6441926656
+      },
+      "machine": "AMD64",
+      "num_workers": 0,
+      "nvidia_driver": [
+        "555.97"
+      ],
+      "os_release": "11",
+      "packages": {
+        "Pillow": "13.0.0",
+        "PyYAML": "6.0.3",
+        "matplotlib": "3.11.2",
+        "numpy": "2.5.4",
+        "pandas": "3.1.0",
+        "pytest": "9.2.0",
+        "scikit-learn": "1.9.1",
+        "torch": "2.9.0+cu126",
+        "torchvision": "0.24.0+cu126",
+        "tqdm": "4.70.1"
+      },
+      "platform": "Windows",
+      "python": "3.12.10",
+      "schema_version": 1,
+      "torch_cuda_build": "12.6",
+      "torch_num_threads": 1
+    },
+    "policy": {
+      "events": [
+        "identity",
+        "gaussian_noise",
+        "gaussian_blur",
+        "brightness"
+      ],
+      "held_out": null,
+      "probabilities": [
+        0.5,
+        0.17,
+        0.17,
+        0.16
+      ],
+      "validation": "clean"
+    }
+  },
+  "M05": {
+    "run_id": "core-v2-pilot-M05-s42-b6ae42743518",
+    "config": {
+      "dataset": {
+        "normalization_path": "data/splits/normalization.json",
+        "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688",
+        "root": "data/raw",
+        "split_path": "data/splits/cifar10_split_v1.npz",
+        "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284"
+      },
+      "loss": {
+        "con": 0.5,
+        "event": 0.0,
+        "sev": 0.0
+      },
+      "model": "compact",
+      "policy": "full",
+      "profile": "pilot",
+      "runtime": {
+        "device": "cuda",
+        "num_workers": 0
+      },
+      "schema_version": 2,
+      "seed": 42,
+      "training": {
+        "batch_size": 128,
+        "epochs": 1,
+        "lr": 0.001,
+        "train_limit": null,
+        "val_limit": null,
+        "weight_decay": 0.0001
+      },
+      "variant": "M05",
+      "views": 2,
+      "width": 32
+    },
+    "identity": {
+      "backbone_init_sha256": "608070bedf97d2341567e4e0dd39b2aad09cc0f038b4297ce7e05492770c2076",
+      "code_snapshot_sha256": "394eb19189e278aeeca6b8c2a01798004bf41b5a3eec80f18656fd7ca8856f5d",
+      "config_hash": "b6ae4274351886cf28124bb34496324aeff3a338dd072b940d7a5c52f7d44700",
+      "dataset_sha256": "ca56ac1968b13c96652c0e8b3d23fca0a5f5e99b271b8645b3cacc27836f60bd",
+      "device": "cuda:0",
+      "environment_id": "e74c664c0590aacd73d7a73466b5b14d83c786dfba54c48723624ce7efefa80d",
+      "git_dirty": true,
+      "git_sha": "5107ecbc9b1d497a34c7e95ae07317494e53128a",
+      "init_sha256": "38df84050656325bdc7647df9d880de4369de47beb3a7f5f604888804d9745a9",
+      "model_name": "M05",
+      "normalization_hash": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688",
+      "run_id": "core-v2-pilot-M05-s42-b6ae42743518",
+      "seed": 42,
+      "split_hash": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284"
+    },
+    "artifacts": {
+      "best.pt": "a49512f5665bf0e06852be2042817327160c9f746f762e1b522055261fda4202",
+      "history.csv": "23550858c33076d38a8116a1e2b7f0d12d627311f1ff08388522b0db9a8ec381",
+      "intent.json": "7235cc2782275bb7ddf907b4b898b48fdb9c0ddaf75a3755cfc97665746e5e26",
+      "last.pt": "28ca523fc39cfcabafa350b5109093ffaee4e8a4eefad0a494c23b8fcd2778f0"
+    },
+    "environment": {
+      "cublas_workspace_config": ":4096:8",
+      "cuda_matmul_fp32_precision": "ieee",
+      "cudnn": 91002,
+      "cudnn_benchmark": false,
+      "cudnn_conv_fp32_precision": "ieee",
+      "cudnn_deterministic": true,
+      "deterministic_algorithms": true,
+      "deterministic_warn_only": false,
+      "device": "cuda:0",
+      "environment_id": "e74c664c0590aacd73d7a73466b5b14d83c786dfba54c48723624ce7efefa80d",
+      "gpu": {
+        "capability": [
+          8,
+          6
+        ],
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "vram_bytes": 6441926656
+      },
+      "machine": "AMD64",
+      "num_workers": 0,
+      "nvidia_driver": [
+        "555.97"
+      ],
+      "os_release": "11",
+      "packages": {
+        "Pillow": "13.0.0",
+        "PyYAML": "6.0.3",
+        "matplotlib": "3.11.2",
+        "numpy": "2.5.4",
+        "pandas": "3.1.0",
+        "pytest": "9.2.0",
+        "scikit-learn": "1.9.1",
+        "torch": "2.9.0+cu126",
+        "torchvision": "0.24.0+cu126",
+        "tqdm": "4.70.1"
+      },
+      "platform": "Windows",
+      "python": "3.12.10",
+      "schema_version": 1,
+      "torch_cuda_build": "12.6",
+      "torch_num_threads": 1
+    },
+    "policy": {
+      "events": [
+        "identity",
+        "gaussian_noise",
+        "gaussian_blur",
+        "brightness"
+      ],
+      "held_out": null,
+      "probabilities": [
+        0.5,
+        0.17,
+        0.17,
+        0.16
+      ],
+      "validation": "clean"
+    }
+  },
+  "M06": {
+    "run_id": "core-v2-pilot-M06-s42-878cd9eb0d1f",
+    "config": {
+      "dataset": {
+        "normalization_path": "data/splits/normalization.json",
+        "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688",
+        "root": "data/raw",
+        "split_path": "data/splits/cifar10_split_v1.npz",
+        "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284"
+      },
+      "loss": {
+        "con": 0.0,
+        "event": 0.0,
+        "sev": 0.0
+      },
+      "model": "adaptive",
+      "policy": "full",
+      "profile": "pilot",
+      "runtime": {
+        "device": "cuda",
+        "num_workers": 0
+      },
+      "schema_version": 2,
+      "seed": 42,
+      "training": {
+        "batch_size": 128,
+        "epochs": 1,
+        "lr": 0.001,
+        "train_limit": null,
+        "val_limit": null,
+        "weight_decay": 0.0001
+      },
+      "variant": "M06",
+      "views": 2,
+      "width": 32
+    },
+    "identity": {
+      "backbone_init_sha256": "608070bedf97d2341567e4e0dd39b2aad09cc0f038b4297ce7e05492770c2076",
+      "code_snapshot_sha256": "674227f1729608b0e064884b865b8510bd0a1c9565ba5b82cb3625d55e88b69e",
+      "config_hash": "878cd9eb0d1fd07a04ead3b637ccfe9c64d6536107cb6723ece1dc67ee868de6",
+      "dataset_sha256": "ca56ac1968b13c96652c0e8b3d23fca0a5f5e99b271b8645b3cacc27836f60bd",
+      "device": "cuda:0",
+      "environment_id": "e74c664c0590aacd73d7a73466b5b14d83c786dfba54c48723624ce7efefa80d",
+      "git_dirty": false,
+      "git_sha": "237caca4e4950aa6e228d06d9434696be6990614",
+      "init_sha256": "d858bb6ba7a6deb8b31118065e01e8790aae82340875c1f64e43b6683bb950b7",
+      "model_name": "M06",
+      "normalization_hash": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688",
+      "run_id": "core-v2-pilot-M06-s42-878cd9eb0d1f",
+      "seed": 42,
+      "split_hash": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284"
+    },
+    "artifacts": {
+      "best.pt": "6e2eba9071af720c262fd2f8d8542832bcf98548631f47aae8f7775755b89c85",
+      "history.csv": "2ded88d2453fb6363fbe6c10828a1736d872bc20445cba43e1b9da767d9e0b70",
+      "intent.json": "64cad842849e510d31efbe6d8ac8e6d0b2fd8a086710101ffbdc34bdb7c1bbad",
+      "last.pt": "8d638c5f3de3724fe2d780e77119c9032710abf6400b91b32fe8d2f7fe912247"
+    },
+    "environment": {
+      "cublas_workspace_config": ":4096:8",
+      "cuda_matmul_fp32_precision": "ieee",
+      "cudnn": 91002,
+      "cudnn_benchmark": false,
+      "cudnn_conv_fp32_precision": "ieee",
+      "cudnn_deterministic": true,
+      "deterministic_algorithms": true,
+      "deterministic_warn_only": false,
+      "device": "cuda:0",
+      "environment_id": "e74c664c0590aacd73d7a73466b5b14d83c786dfba54c48723624ce7efefa80d",
+      "gpu": {
+        "capability": [
+          8,
+          6
+        ],
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "vram_bytes": 6441926656
+      },
+      "machine": "AMD64",
+      "num_workers": 0,
+      "nvidia_driver": [
+        "555.97"
+      ],
+      "os_release": "11",
+      "packages": {
+        "Pillow": "13.0.0",
+        "PyYAML": "6.0.3",
+        "matplotlib": "3.11.2",
+        "numpy": "2.5.4",
+        "pandas": "3.1.0",
+        "pytest": "9.2.0",
+        "scikit-learn": "1.9.1",
+        "torch": "2.9.0+cu126",
+        "torchvision": "0.24.0+cu126",
+        "tqdm": "4.70.1"
+      },
+      "platform": "Windows",
+      "python": "3.12.10",
+      "schema_version": 1,
+      "torch_cuda_build": "12.6",
+      "torch_num_threads": 1
+    },
+    "policy": {
+      "events": [
+        "identity",
+        "gaussian_noise",
+        "gaussian_blur",
+        "brightness"
+      ],
+      "held_out": null,
+      "probabilities": [
+        0.5,
+        0.17,
+        0.17,
+        0.16
+      ],
+      "validation": "clean"
+    }
+  },
+  "M07": {
+    "run_id": "core-v2-pilot-M07-s42-d7efcab238dc",
+    "config": {
+      "dataset": {
+        "normalization_path": "data/splits/normalization.json",
+        "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688",
+        "root": "data/raw",
+        "split_path": "data/splits/cifar10_split_v1.npz",
+        "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284"
+      },
+      "loss": {
+        "con": 0.0,
+        "event": 0.2,
+        "sev": 0.1
+      },
+      "model": "adaptive",
+      "policy": "full",
+      "profile": "pilot",
+      "runtime": {
+        "device": "cuda",
+        "num_workers": 0
+      },
+      "schema_version": 2,
+      "seed": 42,
+      "training": {
+        "batch_size": 128,
+        "epochs": 1,
+        "lr": 0.001,
+        "train_limit": null,
+        "val_limit": null,
+        "weight_decay": 0.0001
+      },
+      "variant": "M07",
+      "views": 2,
+      "width": 32
+    },
+    "identity": {
+      "backbone_init_sha256": "608070bedf97d2341567e4e0dd39b2aad09cc0f038b4297ce7e05492770c2076",
+      "code_snapshot_sha256": "44a6d5cf3ba62ed5455fa2a13ceaed54c3cf4a55ffff607fd632d9991a7f07c0",
+      "config_hash": "d7efcab238dc82ba008c815faef6e9f6f216545a7de523b6ac640b7dcc060d20",
+      "dataset_sha256": "ca56ac1968b13c96652c0e8b3d23fca0a5f5e99b271b8645b3cacc27836f60bd",
+      "device": "cuda:0",
+      "environment_id": "e74c664c0590aacd73d7a73466b5b14d83c786dfba54c48723624ce7efefa80d",
+      "git_dirty": true,
+      "git_sha": "237caca4e4950aa6e228d06d9434696be6990614",
+      "init_sha256": "d858bb6ba7a6deb8b31118065e01e8790aae82340875c1f64e43b6683bb950b7",
+      "model_name": "M07",
+      "normalization_hash": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688",
+      "run_id": "core-v2-pilot-M07-s42-d7efcab238dc",
+      "seed": 42,
+      "split_hash": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284"
+    },
+    "artifacts": {
+      "best.pt": "dd6c0ce42ec196c281a370022698d4d58b3d12231d04dcd81f3a3e3389fe3a47",
+      "history.csv": "463461f40e78107ead503a6f261602f8c096dd646b744e8fd680e5288052b09e",
+      "intent.json": "8aa17d31a9b7e215f912af1400286355688cd14541bfc365cb615122c18be0c9",
+      "last.pt": "5906b4bf6a4ee716796c4dc3f45d6732589f55a8afe0100d666e2da5a3524488"
+    },
+    "environment": {
+      "cublas_workspace_config": ":4096:8",
+      "cuda_matmul_fp32_precision": "ieee",
+      "cudnn": 91002,
+      "cudnn_benchmark": false,
+      "cudnn_conv_fp32_precision": "ieee",
+      "cudnn_deterministic": true,
+      "deterministic_algorithms": true,
+      "deterministic_warn_only": false,
+      "device": "cuda:0",
+      "environment_id": "e74c664c0590aacd73d7a73466b5b14d83c786dfba54c48723624ce7efefa80d",
+      "gpu": {
+        "capability": [
+          8,
+          6
+        ],
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "vram_bytes": 6441926656
+      },
+      "machine": "AMD64",
+      "num_workers": 0,
+      "nvidia_driver": [
+        "555.97"
+      ],
+      "os_release": "11",
+      "packages": {
+        "Pillow": "13.0.0",
+        "PyYAML": "6.0.3",
+        "matplotlib": "3.11.2",
+        "numpy": "2.5.4",
+        "pandas": "3.1.0",
+        "pytest": "9.2.0",
+        "scikit-learn": "1.9.1",
+        "torch": "2.9.0+cu126",
+        "torchvision": "0.24.0+cu126",
+        "tqdm": "4.70.1"
+      },
+      "platform": "Windows",
+      "python": "3.12.10",
+      "schema_version": 1,
+      "torch_cuda_build": "12.6",
+      "torch_num_threads": 1
+    },
+    "policy": {
+      "events": [
+        "identity",
+        "gaussian_noise",
+        "gaussian_blur",
+        "brightness"
+      ],
+      "held_out": null,
+      "probabilities": [
+        0.5,
+        0.17,
+        0.17,
+        0.16
+      ],
+      "validation": "clean"
+    }
+  },
+  "M08": {
+    "run_id": "core-v2-pilot-M08-s42-660e25c1e092",
+    "config": {
+      "dataset": {
+        "normalization_path": "data/splits/normalization.json",
+        "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688",
+        "root": "data/raw",
+        "split_path": "data/splits/cifar10_split_v1.npz",
+        "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284"
+      },
+      "loss": {
+        "con": 0.5,
+        "event": 0.2,
+        "sev": 0.1
+      },
+      "model": "adaptive",
+      "policy": "full",
+      "profile": "pilot",
+      "runtime": {
+        "device": "cuda",
+        "num_workers": 0
+      },
+      "schema_version": 2,
+      "seed": 42,
+      "training": {
+        "batch_size": 128,
+        "epochs": 1,
+        "lr": 0.001,
+        "train_limit": null,
+        "val_limit": null,
+        "weight_decay": 0.0001
+      },
+      "variant": "M08",
+      "views": 2,
+      "width": 32
+    },
+    "identity": {
+      "backbone_init_sha256": "608070bedf97d2341567e4e0dd39b2aad09cc0f038b4297ce7e05492770c2076",
+      "code_snapshot_sha256": "e0a623740709b10b81597cddf7b7959f583e742dfcdea4a2de6b38e157592c9e",
+      "config_hash": "660e25c1e0921387ec3defefe80d73066ef1325821038bb73bbe21eff7e3bb3d",
+      "dataset_sha256": "ca56ac1968b13c96652c0e8b3d23fca0a5f5e99b271b8645b3cacc27836f60bd",
+      "device": "cuda:0",
+      "environment_id": "e74c664c0590aacd73d7a73466b5b14d83c786dfba54c48723624ce7efefa80d",
+      "git_dirty": true,
+      "git_sha": "237caca4e4950aa6e228d06d9434696be6990614",
+      "init_sha256": "d858bb6ba7a6deb8b31118065e01e8790aae82340875c1f64e43b6683bb950b7",
+      "model_name": "M08",
+      "normalization_hash": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688",
+      "run_id": "core-v2-pilot-M08-s42-660e25c1e092",
+      "seed": 42,
+      "split_hash": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284"
+    },
+    "artifacts": {
+      "best.pt": "4016b9baf8da41bfd6b4429fd86e7d90210ebfbe311fdcdf23e41b2e93a68bdc",
+      "history.csv": "16a469b554f160c53e2a0a66aaad7a634d36ce46d905cbf557da1eb6f922626e",
+      "intent.json": "0165ec3cffca41a7c4bc1ad5f938af8076ddbb97221d91cf06819dda86270681",
+      "last.pt": "9e0fd10894796d6fe1e120c22177d6736f9752e23385ccbce4eba95f0dec84a7"
+    },
+    "environment": {
+      "cublas_workspace_config": ":4096:8",
+      "cuda_matmul_fp32_precision": "ieee",
+      "cudnn": 91002,
+      "cudnn_benchmark": false,
+      "cudnn_conv_fp32_precision": "ieee",
+      "cudnn_deterministic": true,
+      "deterministic_algorithms": true,
+      "deterministic_warn_only": false,
+      "device": "cuda:0",
+      "environment_id": "e74c664c0590aacd73d7a73466b5b14d83c786dfba54c48723624ce7efefa80d",
+      "gpu": {
+        "capability": [
+          8,
+          6
+        ],
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "vram_bytes": 6441926656
+      },
+      "machine": "AMD64",
+      "num_workers": 0,
+      "nvidia_driver": [
+        "555.97"
+      ],
+      "os_release": "11",
+      "packages": {
+        "Pillow": "13.0.0",
+        "PyYAML": "6.0.3",
+        "matplotlib": "3.11.2",
+        "numpy": "2.5.4",
+        "pandas": "3.1.0",
+        "pytest": "9.2.0",
+        "scikit-learn": "1.9.1",
+        "torch": "2.9.0+cu126",
+        "torchvision": "0.24.0+cu126",
+        "tqdm": "4.70.1"
+      },
+      "platform": "Windows",
+      "python": "3.12.10",
+      "schema_version": 1,
+      "torch_cuda_build": "12.6",
+      "torch_num_threads": 1
+    },
+    "policy": {
+      "events": [
+        "identity",
+        "gaussian_noise",
+        "gaussian_blur",
+        "brightness"
+      ],
+      "held_out": null,
+      "probabilities": [
+        0.5,
+        0.17,
+        0.17,
+        0.16
+      ],
+      "validation": "clean"
+    }
+  }
+}

@@ -1,0 +1,2011 @@
+{
+  "schema_version": 2,
+  "conditions": [
+    {
+      "corruption": "clean",
+      "severity": 0,
+      "parameter_value": null
+    },
+    {
+      "corruption": "gaussian_noise",
+      "severity": 1,
+      "parameter_value": {
+        "sigma": 0.02
+      }
+    },
+    {
+      "corruption": "gaussian_noise",
+      "severity": 2,
+      "parameter_value": {
+        "sigma": 0.05
+      }
+    },
+    {
+      "corruption": "gaussian_noise",
+      "severity": 3,
+      "parameter_value": {
+        "sigma": 0.08
+      }
+    },
+    {
+      "corruption": "gaussian_noise",
+      "severity": 4,
+      "parameter_value": {
+        "sigma": 0.12
+      }
+    },
+    {
+      "corruption": "gaussian_noise",
+      "severity": 5,
+      "parameter_value": {
+        "sigma": 0.18
+      }
+    },
+    {
+      "corruption": "gaussian_blur",
+      "severity": 1,
+      "parameter_value": {
+        "sigma": 0.3,
+        "kernel_size": 3
+      }
+    },
+    {
+      "corruption": "gaussian_blur",
+      "severity": 2,
+      "parameter_value": {
+        "sigma": 0.7,
+        "kernel_size": 7
+      }
+    },
+    {
+      "corruption": "gaussian_blur",
+      "severity": 3,
+      "parameter_value": {
+        "sigma": 1.1,
+        "kernel_size": 9
+      }
+    },
+    {
+      "corruption": "gaussian_blur",
+      "severity": 4,
+      "parameter_value": {
+        "sigma": 1.5,
+        "kernel_size": 11
+      }
+    },
+    {
+      "corruption": "gaussian_blur",
+      "severity": 5,
+      "parameter_value": {
+        "sigma": 2.0,
+        "kernel_size": 13
+      }
+    },
+    {
+      "corruption": "brightness",
+      "severity": 1,
+      "parameter_value": {
+        "factor": 0.9
+      }
+    },
+    {
+      "corruption": "brightness",
+      "severity": 2,
+      "parameter_value": {
+        "factor": 0.8
+      }
+    },
+    {
+      "corruption": "brightness",
+      "severity": 3,
+      "parameter_value": {
+        "factor": 0.7
+      }
+    },
+    {
+      "corruption": "brightness",
+      "severity": 4,
+      "parameter_value": {
+        "factor": 0.55
+      }
+    },
+    {
+      "corruption": "brightness",
+      "severity": 5,
+      "parameter_value": {
+        "factor": 0.4
+      }
+    }
+  ],
+  "training_runs": 51,
+  "evaluation_rows": 816,
+  "runs": {
+    "core-v2-core-M01-s42-30a9681edab9": {
+      "config_sha256": "30a9681edab9690547a26f88a9beb440742ef5c8c2aec3f6230247e7dc4a27e7",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "M01",
+        "seed": 42,
+        "model": "compact",
+        "policy": "clean",
+        "views": 1,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-M01-s123-8f254d62cb9c": {
+      "config_sha256": "8f254d62cb9c40b3d50eca41dabfba11824f07979ea9887b53b0d58aea2fe9e3",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "M01",
+        "seed": 123,
+        "model": "compact",
+        "policy": "clean",
+        "views": 1,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-M01-s2026-6483b768961f": {
+      "config_sha256": "6483b768961f15e48fe4448b57fff96b9b6ca7d2e23b6f267507a421c313f38a",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "M01",
+        "seed": 2026,
+        "model": "compact",
+        "policy": "clean",
+        "views": 1,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-M02-s42-6ff6bed45436": {
+      "config_sha256": "6ff6bed4543680ce1024caac661b9c531f664ee65e5bb9e605ce21d6cbbbd29a",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "M02",
+        "seed": 42,
+        "model": "compact",
+        "policy": "full",
+        "views": 1,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-M02-s123-e3b1cb99d645": {
+      "config_sha256": "e3b1cb99d645e278dbb6e6f2e39ec331cada6f03f54706eedfc2cd5bdc2bdf15",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "M02",
+        "seed": 123,
+        "model": "compact",
+        "policy": "full",
+        "views": 1,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-M02-s2026-c8cb2df5ea00": {
+      "config_sha256": "c8cb2df5ea0002a1cd28c18a0c99fa1633955156584867946faedaa17960cd2f",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "M02",
+        "seed": 2026,
+        "model": "compact",
+        "policy": "full",
+        "views": 1,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-M03-s42-af9fc8c595d7": {
+      "config_sha256": "af9fc8c595d71eb57b85987b12e1268014e28a57453f95575bbe1451dd5609e5",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "M03",
+        "seed": 42,
+        "model": "compact",
+        "policy": "full",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-M03-s123-9f2fe8a4d444": {
+      "config_sha256": "9f2fe8a4d44406ce307b28d7b10678ecafa839d57420a0fa965d3522930caae9",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "M03",
+        "seed": 123,
+        "model": "compact",
+        "policy": "full",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-M03-s2026-0d054fa56e9b": {
+      "config_sha256": "0d054fa56e9bb71c39f1f50486a18acdf3815fedd8b1f119fb10350c1a2c4a0d",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "M03",
+        "seed": 2026,
+        "model": "compact",
+        "policy": "full",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-M04-s42-7e64f6901ac5": {
+      "config_sha256": "7e64f6901ac5881cbcd9f8a3357515f4dc3963efe25f5e20b326b64c5157b326",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "M04",
+        "seed": 42,
+        "model": "wide",
+        "policy": "full",
+        "views": 2,
+        "width": 33,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-M04-s123-b942e0a91eed": {
+      "config_sha256": "b942e0a91eed1eaeb720bee84e035bd8737ebcd9d2dee4a6bf7e32d4c5aded29",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "M04",
+        "seed": 123,
+        "model": "wide",
+        "policy": "full",
+        "views": 2,
+        "width": 33,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-M04-s2026-9ef4c0848c9a": {
+      "config_sha256": "9ef4c0848c9a7be4b05cbb25c290b3110005358ec2e69ffcdac4b6e7bfb49059",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "M04",
+        "seed": 2026,
+        "model": "wide",
+        "policy": "full",
+        "views": 2,
+        "width": 33,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-M05-s42-432dc3007998": {
+      "config_sha256": "432dc3007998395bbd9b02d71889be186f086e1cb5ce5b6ef454a7c21f55d4bb",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "M05",
+        "seed": 42,
+        "model": "compact",
+        "policy": "full",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.5,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-M05-s123-b2a7a95dd3d7": {
+      "config_sha256": "b2a7a95dd3d7cc99c3d187e51dba45c08dc11a50b6f47a3b97f4c67f92bf2377",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "M05",
+        "seed": 123,
+        "model": "compact",
+        "policy": "full",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.5,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-M05-s2026-259caca9c0a6": {
+      "config_sha256": "259caca9c0a68481db1cd64bcca3de0142f2deae2f93cd01eea32b6a3be9f55f",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "M05",
+        "seed": 2026,
+        "model": "compact",
+        "policy": "full",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.5,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-M06-s42-6d7b3d3f3127": {
+      "config_sha256": "6d7b3d3f312753b6d04926aa8e89e6b997588eb25df0270e97b8a6a500185cbc",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "M06",
+        "seed": 42,
+        "model": "adaptive",
+        "policy": "full",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-M06-s123-85784131fdd7": {
+      "config_sha256": "85784131fdd7a880371fd7986cb8f6fa756464b7bb0d7eed307c5ba012207a9f",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "M06",
+        "seed": 123,
+        "model": "adaptive",
+        "policy": "full",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-M06-s2026-e7b423d7e83e": {
+      "config_sha256": "e7b423d7e83e9b4f15fb190b0640e7b8cdaf6a9953d442b0da783e4a0cdfe0f9",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "M06",
+        "seed": 2026,
+        "model": "adaptive",
+        "policy": "full",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-M07-s42-b0580703b59c": {
+      "config_sha256": "b0580703b59ca21554e82145eef43446a319cdf5ee840e1578260f723796ebc6",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "M07",
+        "seed": 42,
+        "model": "adaptive",
+        "policy": "full",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.2,
+          "sev": 0.1
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-M07-s123-ba78a5d5be43": {
+      "config_sha256": "ba78a5d5be434f1553d86c2ada78a100773f8edc0954579de77cf60ff76fe3d0",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "M07",
+        "seed": 123,
+        "model": "adaptive",
+        "policy": "full",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.2,
+          "sev": 0.1
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-M07-s2026-56be507a634a": {
+      "config_sha256": "56be507a634a8d638d970807de970af6f194341b6c756b3f942002e00709f334",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "M07",
+        "seed": 2026,
+        "model": "adaptive",
+        "policy": "full",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.2,
+          "sev": 0.1
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-M08-s42-d8e3741f462e": {
+      "config_sha256": "d8e3741f462e3e9c1f9f0e074cba8e15785c9cb3b92e711239ac760410c57372",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "M08",
+        "seed": 42,
+        "model": "adaptive",
+        "policy": "full",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.5,
+          "event": 0.2,
+          "sev": 0.1
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-M08-s123-9bc060f8791f": {
+      "config_sha256": "9bc060f8791fd9466b7d2045d5843533f9ece265788787304d044f978c2d19e4",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "M08",
+        "seed": 123,
+        "model": "adaptive",
+        "policy": "full",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.5,
+          "event": 0.2,
+          "sev": 0.1
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-M08-s2026-76c3d2d4023a": {
+      "config_sha256": "76c3d2d4023a7cbe40a2a9efd20e79a90c52a24d60a1cee1b87886b8d6b58233",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "M08",
+        "seed": 2026,
+        "model": "adaptive",
+        "policy": "full",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.5,
+          "event": 0.2,
+          "sev": 0.1
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-L01-s42-6588ec905c09": {
+      "config_sha256": "6588ec905c0915c3a5b000470e26b37bca6909e57bc771fd8ad541f28e342340",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "L01",
+        "seed": 42,
+        "model": "compact",
+        "policy": "LOCO-N",
+        "views": 1,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-L01-s123-a236fec1693e": {
+      "config_sha256": "a236fec1693e01a568ba7089451b9284051e051e6fe4ccfc09a28ad5f32f585d",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "L01",
+        "seed": 123,
+        "model": "compact",
+        "policy": "LOCO-N",
+        "views": 1,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-L01-s2026-f6287d0ae809": {
+      "config_sha256": "f6287d0ae809c372dc9418dfc20d1f93c333a983384399c67e7916ac055a3bdf",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "L01",
+        "seed": 2026,
+        "model": "compact",
+        "policy": "LOCO-N",
+        "views": 1,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-L02-s42-1ac3249c54b4": {
+      "config_sha256": "1ac3249c54b44d02a71e642642ba3249278840718e1e84ff62ebd88174a970a4",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "L02",
+        "seed": 42,
+        "model": "compact",
+        "policy": "LOCO-N",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-L02-s123-a642cf2bc315": {
+      "config_sha256": "a642cf2bc31579681fc32a00b0afc9897d5ef52b7ff97e0e3d2ed92a99c0a0b9",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "L02",
+        "seed": 123,
+        "model": "compact",
+        "policy": "LOCO-N",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-L02-s2026-762d6375de5e": {
+      "config_sha256": "762d6375de5e1a8c6385ea23c1573e42aca67102122761262c1bec2e2b121a8f",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "L02",
+        "seed": 2026,
+        "model": "compact",
+        "policy": "LOCO-N",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-L03-s42-e44a0f7719b4": {
+      "config_sha256": "e44a0f7719b479f14d06ca3da7b994346cc296a36994f37c7f84f54e18f8fade",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "L03",
+        "seed": 42,
+        "model": "adaptive",
+        "policy": "LOCO-N",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.5,
+          "event": 0.2,
+          "sev": 0.1
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-L03-s123-8a4f15f45bb9": {
+      "config_sha256": "8a4f15f45bb9128a3c3fb1eae1ef9ed13a0087c34ebba3b698969c50873fb664",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "L03",
+        "seed": 123,
+        "model": "adaptive",
+        "policy": "LOCO-N",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.5,
+          "event": 0.2,
+          "sev": 0.1
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-L03-s2026-11b35f9c6273": {
+      "config_sha256": "11b35f9c62738e68969e7e479d8b4c673374dfe606cf889e7cd9a2aed175f42f",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "L03",
+        "seed": 2026,
+        "model": "adaptive",
+        "policy": "LOCO-N",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.5,
+          "event": 0.2,
+          "sev": 0.1
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-L04-s42-32105af23dba": {
+      "config_sha256": "32105af23dbacfade8f79ca3d1357c7735200cc9c41ab7f6eeb1782243a2a9a2",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "L04",
+        "seed": 42,
+        "model": "compact",
+        "policy": "LOCO-B",
+        "views": 1,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-L04-s123-681535883a64": {
+      "config_sha256": "681535883a64b7d9a833cdfe209f9e98174f200d232cc58da843029dcd61c1e1",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "L04",
+        "seed": 123,
+        "model": "compact",
+        "policy": "LOCO-B",
+        "views": 1,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-L04-s2026-e9fddebdbbeb": {
+      "config_sha256": "e9fddebdbbeb0fe22cf1ac935a5b853465965ba0127b9a2fb39c747ddc874995",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "L04",
+        "seed": 2026,
+        "model": "compact",
+        "policy": "LOCO-B",
+        "views": 1,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-L05-s42-68cedaa02bc8": {
+      "config_sha256": "68cedaa02bc84ff5db77c0741d56c500eb15ed7aca55dd1dd8b037d1c1792580",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "L05",
+        "seed": 42,
+        "model": "compact",
+        "policy": "LOCO-B",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-L05-s123-d2364f04976f": {
+      "config_sha256": "d2364f04976f095145647349563de029626a5310bfd1e7461bd82d37829ed6f9",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "L05",
+        "seed": 123,
+        "model": "compact",
+        "policy": "LOCO-B",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-L05-s2026-d8f16d10f021": {
+      "config_sha256": "d8f16d10f021fede7e810c5701f4950e982bb1fb0d20e7a6c556533f596537a0",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "L05",
+        "seed": 2026,
+        "model": "compact",
+        "policy": "LOCO-B",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-L06-s42-819364a08f56": {
+      "config_sha256": "819364a08f563be87dc26466cee4c0d907bbda0885e9586550fca263ebff8dab",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "L06",
+        "seed": 42,
+        "model": "adaptive",
+        "policy": "LOCO-B",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.5,
+          "event": 0.2,
+          "sev": 0.1
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-L06-s123-de91e4ce8717": {
+      "config_sha256": "de91e4ce87171801c27620e4320f1117927e1bae4cc4345479c4dfe0361b63c0",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "L06",
+        "seed": 123,
+        "model": "adaptive",
+        "policy": "LOCO-B",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.5,
+          "event": 0.2,
+          "sev": 0.1
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-L06-s2026-29f9ca35aaf9": {
+      "config_sha256": "29f9ca35aaf9ac9017d16514db714bd539cd9253d91f11965e30666f22eef1fa",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "L06",
+        "seed": 2026,
+        "model": "adaptive",
+        "policy": "LOCO-B",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.5,
+          "event": 0.2,
+          "sev": 0.1
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-L07-s42-20c903179f1c": {
+      "config_sha256": "20c903179f1c9c6ba6342160d18f8f32d5341b00fa6b6ffdeb7b80871b561599",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "L07",
+        "seed": 42,
+        "model": "compact",
+        "policy": "LOCO-D",
+        "views": 1,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-L07-s123-182e63e5d2a9": {
+      "config_sha256": "182e63e5d2a93dd97e029cbb5a93f28a8460e169f6407e3aa8ba9a6289b44e10",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "L07",
+        "seed": 123,
+        "model": "compact",
+        "policy": "LOCO-D",
+        "views": 1,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-L07-s2026-07ca4af2c99a": {
+      "config_sha256": "07ca4af2c99a9489fa605431ed62f38fc9a3f85d7713bb3838456bde0f132d83",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "L07",
+        "seed": 2026,
+        "model": "compact",
+        "policy": "LOCO-D",
+        "views": 1,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-L08-s42-9f6240721eee": {
+      "config_sha256": "9f6240721eeea43c18e430f0ff9925557cb3b8ee09982ca9ec430ed5f429a569",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "L08",
+        "seed": 42,
+        "model": "compact",
+        "policy": "LOCO-D",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-L08-s123-457b363e822d": {
+      "config_sha256": "457b363e822d848a59dc37203839ee75e55fdb7fda3f8ebee3bf222ec2c3ce5c",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "L08",
+        "seed": 123,
+        "model": "compact",
+        "policy": "LOCO-D",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-L08-s2026-e43318a8fbae": {
+      "config_sha256": "e43318a8fbae3491befcaa199fd205009aa32a0c7f0f4755529e74607ec40526",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "L08",
+        "seed": 2026,
+        "model": "compact",
+        "policy": "LOCO-D",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.0,
+          "event": 0.0,
+          "sev": 0.0
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-L09-s42-76e26fc6b4a0": {
+      "config_sha256": "76e26fc6b4a027fbce604b10a2feacf7c02d2a6faebe29014d37678a301adb1d",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "L09",
+        "seed": 42,
+        "model": "adaptive",
+        "policy": "LOCO-D",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.5,
+          "event": 0.2,
+          "sev": 0.1
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-L09-s123-a347dfeb664b": {
+      "config_sha256": "a347dfeb664b463af9728887392cbd98738c71f5123cf80e54e1e2def5f207ce",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "L09",
+        "seed": 123,
+        "model": "adaptive",
+        "policy": "LOCO-D",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.5,
+          "event": 0.2,
+          "sev": 0.1
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    },
+    "core-v2-core-L09-s2026-a8d9915ef26a": {
+      "config_sha256": "a8d9915ef26ac6485b7601be95724d9d87d43b4c79370306be23a19be032aa0d",
+      "config": {
+        "schema_version": 2,
+        "profile": "core",
+        "variant": "L09",
+        "seed": 2026,
+        "model": "adaptive",
+        "policy": "LOCO-D",
+        "views": 2,
+        "width": 32,
+        "loss": {
+          "con": 0.5,
+          "event": 0.2,
+          "sev": 0.1
+        },
+        "dataset": {
+          "root": "data/raw",
+          "split_path": "data/splits/cifar10_split_v1.npz",
+          "split_sha256": "1dc8e61a237d7e8fd3ac3c2dea4787e6a82f8f235d74993386af9074f6e1d284",
+          "normalization_path": "data/splits/normalization.json",
+          "normalization_sha256": "332c2958a59036b68b6db2b71020dcd2aa0ab021f2a91a32cb351bf446095688"
+        },
+        "training": {
+          "epochs": 100,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "train_limit": null,
+          "val_limit": null
+        },
+        "runtime": {
+          "device": "cuda",
+          "num_workers": 0
+        }
+      }
+    }
+  }
+}

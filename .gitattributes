@@ -17,3 +17,11 @@ outputs/checkpoints/core-v1/*/*.pt binary
 outputs/checkpoints/core-v1/*/*.csv -text whitespace=cr-at-eol
 outputs/checkpoints/core-v1/*/*.json -text
 outputs/checkpoints/core-v1/*/*.yaml -text
+
+# Preserve approval and published core-v2 evidence hashes across checkouts.
+docs/v2/PROTOCOL.md text eol=lf
+docs/v2/approval.json text eol=lf
+report/core_v2/manifests/*.json -text whitespace=cr-at-eol
+report/core_v2/tables/*.csv -text whitespace=cr-at-eol
+report/core_v2/figures/*.png binary
+report/core_v2/*.pptx binary
