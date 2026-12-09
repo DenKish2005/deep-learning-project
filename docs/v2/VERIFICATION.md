@@ -37,6 +37,8 @@ git diff --check
 
 После добавления сравнительных таблиц F-03 команда `python -m pytest -q tests/test_evaluate_v2.py tests/test_evaluation.py tests/test_metrics.py` дала 82 passed. Загрузчик исторических CSV вывел предупреждения о будущем удалении параметра Pandas `float_precision`. Режим `--historical-f03` воспроизвёл все три опубликованных парных разрыва v1 и выборочное SD. Синтетический тест v2 проверил знаменатель по полным парам, а синтетический график проверен визуально. [Таблицы и кривые F-03](REPRODUCIBILITY.md#сравнение-бюджетов-для-f-03)
 
+На коммите `7dfe184` команда `python -m pytest tests -q -rs --basetemp=tmp/pytest-final-core-v2` дала 1 079 passed, 20 opt-in skips и 12 предупреждений Pandas от загрузчика v1. Отдельный запуск с CUDA-флагами для `test_corruptions_cuda.py`, `test_policy_cuda.py` и `test_models_devices.py` дал 5 passed. Проверка полной очереди с `--device cuda --verify-only` подтвердила 51 конфиг и 816 условий оценки и завершилась с кодом 2 на отсутствующем согласовании. Официальные чекпоинты core-v2 ещё не созданы.
+
 ## Исторический CPU replay
 
 Повторная оценка архивных v1 checkpoint выполнялась отдельно для Clean и Robust seed 42 с `OMP_NUM_THREADS=1` и `MKL_NUM_THREADS=1`. SHA-256 checkpoint и новых NPZ, а также идентификаторы среды приведены в CSV. Код evaluator был зафиксирован в `2043fef`. Локальные NPZ лежат в `tmp/v2-f02-replay/predictions/`. [Сверка новых и опубликованных хешей](../../report/core_v2/tables/f02_v1_replay.csv)

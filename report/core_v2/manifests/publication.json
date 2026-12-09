@@ -48,7 +48,7 @@
     },
     {
       "path": "docs/v2/IMPLEMENTATION_CHECKLIST.md",
-      "sha256": "54e3d3b27cc35e88c3af266c9df2562cfdab182df7b4af99a61c85a0be20f297",
+      "sha256": "046068b722b1121cc7a1382cb0c0571fd973e697c24f432ba744bd4f47be7170",
       "hash_format": "text-lf"
     },
     {
@@ -63,7 +63,7 @@
     },
     {
       "path": "docs/v2/VERIFICATION.md",
-      "sha256": "d79843a536e1e9945a63612100eff4dcd84b74eb5bb23896503fd0b07319fe4a",
+      "sha256": "00ef7ebaaae2bc6c0683ad86d89fabe26b4d685c25ee7e3651fc82a6f57942a7",
       "hash_format": "text-lf"
     },
     {
