@@ -176,7 +176,10 @@ def evaluate_run(run_directory, output_root, approval, *, device='auto', batch_s
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--run', type=Path, required=True)
+    selection = parser.add_mutually_exclusive_group(required=True)
+    selection.add_argument('--run', type=Path)
+    selection.add_argument('--training-root', type=Path,
+                           help='verify all approved runs, then evaluate the complete matrix')
     parser.add_argument('--approval', type=Path, required=True)
     parser.add_argument('--output-root', type=Path, default=PREDICTION_ROOT)
     parser.add_argument('--device', choices=('auto', 'cpu', 'cuda'), default='auto')
@@ -185,11 +188,19 @@ def main(argv=None):
     if args.batch_size < 1:
         parser.error('--batch-size must be positive')
     try:
-        result = evaluate_run(args.run, args.output_root, args.approval,
-                              device=args.device, batch_size=args.batch_size)
+        if args.run is not None:
+            runs = [args.run]
+        else:
+            approval = verify_approval(args.approval)
+            runs = [args.training_root / name for name in approval['runs']]
+            for run in runs:
+                approved_run(run, args.approval)
+        for run in runs:
+            result = evaluate_run(run, args.output_root, args.approval,
+                                  device=args.device, batch_size=args.batch_size)
+            print(result['run_id'], len(result['artifacts']), 'conditions', flush=True)
     except (OSError, ValueError, RuntimeError) as exc:
         parser.exit(2, f'{exc}\n')
-    print(result['run_id'], len(result['artifacts']), 'conditions')
 
 
 if __name__ == '__main__':

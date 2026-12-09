@@ -89,6 +89,26 @@ def test_t08_p0_matrix_coverage_and_statistics():
         aggregate_results(pd.concat([frame, frame.iloc[:1]]))
 
 
+def test_t07_full_condition_id_coverage(tmp_path):
+    original_ids = torch.arange(10000)
+    target = original_ids % 10
+    pixels = torch.randint(0, 256, (10, 3, 32, 32), dtype=torch.uint8)
+    normal = compute_normalization(pixels.permute(0, 2, 3, 1).numpy(), np.arange(10))
+    digest = '1' * 64
+    provenance = EvaluationProvenance('full-test', 'fixture', 42, 'synthetic', digest, digest,
+                                      digest, digest, 'git', 'cpu')
+    condition = build_conditions()[0]
+    batches = ((pixels[labels], labels, ids) for ids, labels in
+               zip(original_ids.split(127), target.split(127), strict=True))
+    result = evaluate_condition(FlatLogits(), batches, condition, normalization=normal,
+                                expected_indices=original_ids.numpy(), provenance=provenance,
+                                include_raw=True)
+    write_condition(tmp_path / 'synthetic', result)
+    exported = read_condition(tmp_path / 'synthetic', condition, original_ids.numpy())
+    assert len(exported[1]) == len(set(exported[1])) == 10000
+    assert exported[0]['n_correct'] == 1000
+
+
 def test_paired_groups_follow_original_ids():
     ids = np.array([20, 1, 12, 0])
     targets = np.zeros(4, dtype=int)
