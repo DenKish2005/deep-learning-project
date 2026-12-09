@@ -25,7 +25,8 @@ See the [results and figures](report/core_results.md), the
 [training and evaluation commands](docs/REPRODUCIBILITY.md#core-training-and-evaluation).
 
 The [RobustNet V2 implementation checklist](docs/v2/IMPLEMENTATION_CHECKLIST.md)
-covers the proposed follow-up experiments, acceptance checks, and submission.
+tracks the V2 work. See the [pilot results and budget](report/core_v2/README.md)
+and [V2 reproduction commands](docs/v2/REPRODUCIBILITY.md).
 
 Official CIFAR-10 is downloaded and verified locally: 50000 train / 10000 test,
 RGB32×32, all archive/file checksums and class counts pass. Historical ROBUST-001 checks:

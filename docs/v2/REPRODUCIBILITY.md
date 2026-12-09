@@ -1,0 +1,43 @@
+# Воспроизведение core-v2
+
+Из корня репозитория используйте окружение из [requirements-lock.txt](../../requirements-lock.txt). Сначала загрузите CIFAR-10 по [инструкции v1](../REPRODUCIBILITY.md). Core-v2 использует сохранённый split из v1 и проверяет SHA-256 файлов исходной train-части, split, его манифеста и статистик нормализации. Тренировочный загрузчик работает без `test_batch`.
+
+## Пилоты и бюджет
+
+```powershell
+$v2Python = '.\.venv\Scripts\python.exe'
+$env:OMP_NUM_THREADS = '1'
+$env:MKL_NUM_THREADS = '1'
+$env:CUBLAS_WORKSPACE_CONFIG = ':4096:8'
+& $v2Python -m scripts.run_v2 --dry-run --device cuda
+& $v2Python -m scripts.run_v2 --pilot-epochs 1 --variants M01 M02 M03 M04 M05 M06 M07 M08 --device cuda --root outputs/checkpoints/core-v2/pilots --export-plan tmp/v2-pilot/plan.json
+& $v2Python -m scripts.diagnose_v2 --device cpu --output tmp/v2-diagnostic/overfit64.json
+& $v2Python -m scripts.diagnose_v2 --device cuda --benchmark-root outputs/checkpoints/core-v2/pilots --output tmp/v2-diagnostic/validation_benchmark.json
+& $v2Python -m scripts.budget_v2 --pilot-root outputs/checkpoints/core-v2/pilots --benchmark tmp/v2-diagnostic/validation_benchmark.json --report tmp/v2-budget
+```
+
+Пилоты используют train/validation. В опубликованный пакет входят таблицы и хеши checkpoint. Параметры запуска хранятся в [манифесте пилотов](../../report/core_v2/manifests/pilots.json). Повторная очередь проверяет завершённые прогоны и продолжает начатые по `last.pt`. Для возобновления сохраняйте исходный checkout, его состояние и окружение. `last.pt` хранит состояния модели, optimizer, scheduler и RNG, историю и копию выбранных весов.
+
+## После согласования команды
+
+В approval JSON сохраните поля `schema_version: 1`, `date` в ISO-формате, `lead` и `reviewer` с разными именами, `decision` со ссылкой на решение команды, `protocol_sha256` для согласованного файла `docs/v2/PROTOCOL.md`, `scope` со значением `full-p0` или `reduced-p0` и словарь `runs` вида run ID → полный `config_sha256`. Возьмите digest каждого выбранного конфига из [плана](../../report/core_v2/manifests/full-p0_plan.json). Для сокращённого плана передайте одинаковый список вариантов в `--dry-run`, обучении и проверке очереди. В [D05](DECISIONS.md) запишите выпавшие сравнения.
+
+```powershell
+& $v2Python -m scripts.run_v2 --device cuda --approval docs/v2/approval.json
+& $v2Python -m scripts.run_v2 --device cuda --approval docs/v2/approval.json --verify-only
+& $v2Python -m src.evaluate_v2 --training-root outputs/checkpoints/core-v2 --approval docs/v2/approval.json --device cuda
+& $v2Python -m scripts.aggregate_v2 --approval docs/v2/approval.json
+```
+
+Evaluator проверяет утверждённые манифесты и веса, затем открывает test и сохраняет 16 условий на каждый checkpoint. Каждое условие содержит отсортированные IDs, targets, logits и SHA-256 raw и normalized входов по ID. Агрегатор пересчитывает accuracy, Macro-F1 и confusion matrix и проверяет совпадение входов между моделями. Архив для команды должен содержать `best.pt`, `last.pt`, `history.csv`, `intent.json`, `run_manifest.json` и полный каталог оценки с манифестом. Запишите ссылку и SHA-256 архива при передаче команде.
+
+## Независимая проверка T10
+
+Участник, который не обучал проверяемые модели, берёт M01 и M08 seed 42 из архива, восстанавливает checkout в чистом окружении и сверяет хеши до запуска. В сокращённой очереди вместо M08 используется Full LOCO-N (L03) seed 42. Перед сравнением запишите backend, PyTorch, CUDA, batch size и допуски. Для предварительного плана ожидается совпадение targets, argmax и хешей входов. Допуски на logits составляют `atol=1e-5`, `rtol=1e-5`. Проверяющий подтверждает их до запуска. Отличия между backend могут изменить результат проверки.
+
+```powershell
+& $v2Python -m src.evaluate_v2 --run <run-directory> --approval docs/v2/approval.json --output-root tmp/v2-independent --device cuda
+& $v2Python -m scripts.analyze_paired <original-eval-directory> <replayed-eval-directory> --replay --atol 1e-5 --rtol 1e-5 --output tmp/v2-independent/replay.csv
+```
+
+Перенесите CSV, команду, проверенный SHA-256 весов и запись среды в журнал и попросите второго участника подтвердить вывод. Машинная проверка расхождений запускается и на синтетических данных. T10 ждёт утверждённых весов и независимого участника.

@@ -1,5 +1,16 @@
 # AI assistance record
 
+## RobustNet V2 engineering and pilots — 09.12.2026
+
+At the user's request, Codex checked the G11 feedback against the historical
+results, drafted the proposed protocol, and implemented the paired data pipeline,
+Adaptive CNN, losses, trainer, evaluator and analysis. Codex ran the technical
+tests and the eight one-epoch pilots, analyzed historical v1 evidence, and prepared
+the engineering report and draft slides. The user chose publication of the
+implementation and pilots. The team still needs to confirm the course AI rules,
+review the contribution record, and approve the full experiment protocol before
+submission. [Verification record](../docs/v2/VERIFICATION.md)
+
 ## Per-class analysis — 26.11.2026
 
 At the user's request, Codex wrote the saved-count analysis and seven focused
