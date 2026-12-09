@@ -29,6 +29,8 @@ git diff --check
 
 После добавления выгрузки T10 команда `python -m pytest -q tests/test_evaluate_v2.py tests/test_evaluation.py tests/test_metrics.py` дала 80 passed. Синтетический тест проверил разные хеши входов, targets и labels, logits за допуском и пустой CSV при полном совпадении.
 
+После добавления панелей F-02 тот же набор дал 81 passed. Для v2 проверены хеш реконструированного примера, отклонение изменённой сводки и отказ CLI без согласования. Панели v1 сверены с CPU replay. Шесть PNG покрывают 96 примеров из 24 групп. Повторная генерация сохранила байты трёх опубликованных CSV и обзорного PNG.
+
 ## Исторический CPU replay
 
 Повторная оценка архивных v1 checkpoint выполнялась отдельно для Clean и Robust seed 42 с `OMP_NUM_THREADS=1` и `MKL_NUM_THREADS=1`. SHA-256 checkpoint и новых NPZ, а также идентификаторы среды приведены в CSV. Код evaluator был зафиксирован в `2043fef`. Локальные NPZ лежат в `tmp/v2-f02-replay/predictions/`. [Сверка новых и опубликованных хешей](../../report/core_v2/tables/f02_v1_replay.csv)

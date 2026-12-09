@@ -62,7 +62,13 @@ flowchart LR
 
 Для darkening исходный запас до 100% был меньше. После деления на headroom выигрыш от noise всё ещё выше. На 1 024 validation ID отношение высокой к низкой спектральной энергии у noise s5 выросло с 0,076 до 0,567, у blur s5 упало до 0,000006, у darkening s5 осталось 0,076 при снижении DC. После sham accuracy осталась прежней. На noise s5 low-pass изменил accuracy Clean на +19,73 п. п., Robust на −4,98 п. п. Коррекция яркости на darkening s5 дала +12,60 и +7,13 п. п. соответственно. Эффекты относятся к этим фильтрам и историческим весам. Разная сила искажений, один split и один seed в probe ограничивают интерпретацию. [Headroom по seed](tables/f02_v1_headroom.csv) · [График и контрольные вмешательства](figures/f02_fft_controls.png) · [FFT](tables/f02_fft_summary.csv) · [Радиальный спектр](tables/f02_radial_fft.csv) · [Вмешательства](tables/f02_interventions.csv) · [Манифест](manifests/f02_probe.json) · [Yin et al.](https://proceedings.neurips.cc/paper/2019/hash/b05b57f6add810d3b7490866d74c0053-Abstract.html)
 
-На CPU повторно оценены Clean и Robust seed 42, по 16 условий. Из 32 строк с историей совпали 22 хеша входов и 15 счётчиков верных ответов. Все 32 новых NPZ отличаются по SHA-256 от опубликованных хешей. Исходные NPZ отсутствуют, поэтому сравнение logits по ID с ними остаётся открытым. Внутри нового прогона входы Clean и Robust совпали. Из него выбраны 96 примеров для шести условий с уровнями 3 и 5. По каждой из четырёх групп выбраны четыре наименьших исходных ID. [Аудит CPU replay](tables/f02_v1_replay.csv) · [ID, метки и logits примеров](tables/f02_v1_examples.csv) · [Примеры s5](figures/f02_v1_examples.png)
+На CPU повторно оценены Clean и Robust seed 42, по 16 условий. Из 32 строк с историей совпали 22 хеша входов и 15 счётчиков верных ответов. Все 32 новых NPZ отличаются по SHA-256 от опубликованных хешей. Исходные NPZ отсутствуют, поэтому сравнение logits по ID с ними остаётся открытым. Внутри нового прогона входы Clean и Robust совпали. Из него выбраны 96 примеров для шести условий с уровнями 3 и 5. По каждой из четырёх групп выбраны четыре наименьших исходных ID. [Аудит CPU replay](tables/f02_v1_replay.csv) · [ID, метки и logits примеров](tables/f02_v1_examples.csv) · [Краткий обзор s5](figures/f02_v1_examples.png)
+
+| Искажение | Панели v1 с исходными и изменёнными изображениями |
+| --- | --- |
+| Шум | [s3](figures/f02_v1_pairs/gaussian_noise-s3.png) · [s5](figures/f02_v1_pairs/gaussian_noise-s5.png) |
+| Размытие | [s3](figures/f02_v1_pairs/gaussian_blur-s3.png) · [s5](figures/f02_v1_pairs/gaussian_blur-s5.png) |
+| Затемнение | [s3](figures/f02_v1_pairs/brightness-s3.png) · [s5](figures/f02_v1_pairs/brightness-s5.png) |
 
 ## Замечания преподавателя
 
