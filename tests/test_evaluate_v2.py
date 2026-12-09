@@ -1,3 +1,4 @@
+import csv
 import json
 
 import numpy as np
@@ -7,6 +8,7 @@ import torch
 from torch import nn
 
 from scripts.aggregate_v2 import aggregate_results
+from scripts import analyze_paired
 from scripts.analyze_paired import compare_inputs, paired_groups, replay_differences
 from scripts.run_v2 import build_plan, plan_record
 from src import evaluate_v2
@@ -119,6 +121,58 @@ def test_paired_groups_follow_original_ids():
     groups = paired_groups(ids, targets, baseline, full)
     assert [(row['id'], row['group']) for row in groups] == [
         (0, 'both_correct'), (1, 'harmed'), (12, 'both_wrong'), (20, 'corrected')]
+
+
+def test_replay_cli_exports_only_mismatches_by_original_id(tmp_path, monkeypatch):
+    ids = np.array([12, 20, 43, 55])
+    targets = np.zeros(len(ids), dtype=np.int64)
+    replay_targets = targets.copy()
+    replay_targets[1] = 1
+    logits = np.zeros((len(ids), 10), dtype=np.float32)
+    logits[:, 0] = 1
+    replay_logits = logits.copy()
+    replay_logits[2, 1] = 2
+    replay_logits[3, 0] += .001
+    hashes = np.full(len(ids), b'1' * 64, dtype='S64')
+    replay_hashes = hashes.copy()
+    replay_hashes[0] = b'2' * 64
+    metadata = {'checkpoint_sha256': '3' * 64, 'environment_id': 'original',
+                'condition_hash': '4' * 64}
+    baseline = metadata, ids, targets, logits, hashes
+    replay = ({**metadata, 'environment_id': 'replay', 'condition_hash': '5' * 64},
+              ids, replay_targets, replay_logits, replay_hashes)
+    monkeypatch.setattr(analyze_paired, 'read_condition',
+                        lambda path, *_: baseline if path.parent.name == 'original' else replay)
+    output = tmp_path / 'summary.csv'
+    differences = tmp_path / 'differences.csv'
+    argv = ['original', 'replay', '--replay', '--atol', '.01', '--rtol', '.01',
+            '--output', str(output), '--differences', str(differences)]
+    assert analyze_paired.main(argv) == 1
+    with output.open(newline='', encoding='utf-8') as stream:
+        summary = list(csv.DictReader(stream))
+    assert len(summary) == 16
+    assert summary[0]['baseline_environment_id'] == 'original'
+    assert summary[0]['replay_environment_id'] == 'replay'
+    assert {name: summary[0][name] for name in
+            ('input_hash_mismatches', 'target_mismatches',
+             'label_mismatches', 'logits_outside_tolerance')} == {
+                 'input_hash_mismatches': '1', 'target_mismatches': '1',
+                 'label_mismatches': '1', 'logits_outside_tolerance': '1'}
+    with differences.open(newline='', encoding='utf-8') as stream:
+        details = list(csv.DictReader(stream))
+    assert len(details) == 16 * 3
+    assert [row['id'] for row in details if row['condition'] == 'clean-s0'] == ['12', '20', '43']
+    assert details[0]['replay_input_sha256'] == '2' * 64
+    assert details[1]['replay_target'] == '1'
+    assert details[2]['replay_prediction'] == '1'
+    assert details[2]['logit_classes_outside_tolerance'] == '[1]'
+
+    monkeypatch.setattr(analyze_paired, 'read_condition', lambda *args: baseline)
+    assert analyze_paired.main(argv) == 0
+    with differences.open(newline='', encoding='utf-8') as stream:
+        reader = csv.DictReader(stream)
+        assert reader.fieldnames == list(analyze_paired.REPLAY_DETAIL_FIELDS)
+        assert list(reader) == []
 
 
 def test_v2_checkpoint_evaluation_and_resume_on_synthetic_partition(tmp_path, monkeypatch):

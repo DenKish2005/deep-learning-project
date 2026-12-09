@@ -12,6 +12,13 @@ from src.evaluate_v2 import condition_id, read_condition
 from src.checkpoints import _atomic_output
 
 
+REPLAY_DETAIL_FIELDS = (
+    'condition', 'id', 'baseline_input_sha256', 'replay_input_sha256',
+    'baseline_target', 'replay_target', 'baseline_prediction', 'replay_prediction',
+    'logit_classes_outside_tolerance', 'max_absolute_logit_difference',
+)
+
+
 def compare_inputs(left, right):
     first, ids, y, _, hashes = left
     second, other_ids, other_y, _, other_hashes = right
@@ -32,20 +39,46 @@ def paired_groups(ids, y, baseline_logits, other_logits):
              'comparison_logits': other_logits[i].tolist()} for i in np.argsort(ids)]
 
 
-def replay_differences(left, right, *, atol, rtol):
+def replay_differences(left, right, *, atol, rtol, details=None):
     base, ids, y, logits, hashes = left
     replay, other_ids, other_y, other_logits, other_hashes = right
     if base['checkpoint_sha256'] != replay['checkpoint_sha256']:
         raise ValueError('independent replay must score the same checkpoint')
     if not np.array_equal(ids, other_ids):
         raise ValueError('independent replay returned different original IDs')
-    labels = logits.argmax(axis=1) != other_logits.argmax(axis=1)
-    both = np.abs(other_logits.astype(np.float64) - logits)
+    baseline_labels, replay_labels = logits.argmax(axis=1), other_logits.argmax(axis=1)
+    label_mismatch = baseline_labels != replay_labels
+    input_mismatch, target_mismatch = hashes != other_hashes, y != other_y
+    delta = np.abs(other_logits.astype(np.float64) - logits)
+    outside = delta > atol + rtol * np.abs(logits.astype(np.float64))
+    if details is not None:
+        mismatched_ids = np.flatnonzero(input_mismatch | target_mismatch | label_mismatch
+                                       | outside.any(axis=1))
+        for i in mismatched_ids:
+            details.append({
+                'id': int(ids[i]),
+                'baseline_input_sha256': hashes[i].decode('ascii'),
+                'replay_input_sha256': other_hashes[i].decode('ascii'),
+                'baseline_target': int(y[i]),
+                'replay_target': int(other_y[i]),
+                'baseline_prediction': int(baseline_labels[i]),
+                'replay_prediction': int(replay_labels[i]),
+                'logit_classes_outside_tolerance': np.flatnonzero(outside[i]).tolist(),
+                'max_absolute_logit_difference': float(delta[i].max()),
+            })
     return {'n': len(ids), 'condition_hash_equal': base['condition_hash'] == replay['condition_hash'],
-            'input_hash_mismatches': int((hashes != other_hashes).sum()),
-            'target_mismatches': int((y != other_y).sum()), 'label_mismatches': int(labels.sum()),
-            'logits_outside_tolerance': int((both > atol + rtol * np.abs(logits)).sum()),
-            'max_absolute_logit_difference': float(both.max())}
+            'input_hash_mismatches': int(input_mismatch.sum()),
+            'target_mismatches': int(target_mismatch.sum()), 'label_mismatches': int(label_mismatch.sum()),
+            'logits_outside_tolerance': int(outside.sum()),
+            'max_absolute_logit_difference': float(delta.max())}
+
+
+def _write_csv(path, rows, fieldnames):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with _atomic_output(path, 'w') as stream:
+        writer = csv.DictWriter(stream, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 def main(argv=None):
@@ -56,11 +89,19 @@ def main(argv=None):
     parser.add_argument('--replay', action='store_true')
     parser.add_argument('--atol', type=float)
     parser.add_argument('--rtol', type=float)
+    parser.add_argument('--differences', type=Path,
+                        help='in replay mode, write a CSV row for each mismatched original ID')
     args = parser.parse_args(argv)
     if args.replay and any(v is None or v < 0 or not np.isfinite(v) for v in (args.atol, args.rtol)):
         parser.error('replay requires predeclared, finite nonnegative --atol and --rtol')
+    if args.differences is not None:
+        if not args.replay:
+            parser.error('--differences requires --replay')
+        if args.differences.resolve() == args.output.resolve():
+            parser.error('--differences and --output must be different files')
     ids = np.arange(10000, dtype=np.int64)
     rows = []
+    details = []
     for condition in build_conditions():
         if not args.replay and condition['severity'] not in (3, 5):
             continue
@@ -68,8 +109,15 @@ def main(argv=None):
         left = read_condition(args.baseline / name, condition, ids)
         right = read_condition(args.comparison / name, condition, ids)
         if args.replay:
+            condition_details = [] if args.differences else None
             rows.append({'condition': name, 'atol': args.atol, 'rtol': args.rtol,
-                         **replay_differences(left, right, atol=args.atol, rtol=args.rtol)})
+                         'checkpoint_sha256': left[0]['checkpoint_sha256'],
+                         'baseline_environment_id': left[0]['environment_id'],
+                         'replay_environment_id': right[0]['environment_id'],
+                         **replay_differences(left, right, atol=args.atol, rtol=args.rtol,
+                                             details=condition_details)})
+            if condition_details:
+                details.extend({'condition': name, **row} for row in condition_details)
         else:
             compare_inputs(left, right)
             _, original_ids, y, base_logits, _ = left
@@ -80,11 +128,9 @@ def main(argv=None):
                     rows.extend({'condition': name, 'group_size': len(examples), **row} for row in examples[:4])
                 else:
                     rows.append({'condition': name, 'group_size': 0, 'group': group})
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    with _atomic_output(args.output, 'w') as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(dict.fromkeys(key for row in rows for key in row)))
-        writer.writeheader()
-        writer.writerows(rows)
+    _write_csv(args.output, rows, list(dict.fromkeys(key for row in rows for key in row)))
+    if args.differences is not None:
+        _write_csv(args.differences, details, REPLAY_DETAIL_FIELDS)
     if args.replay and any(
         not row['condition_hash_equal'] or any(row[key] for key in ('input_hash_mismatches',
         'target_mismatches', 'label_mismatches', 'logits_outside_tolerance')) for row in rows
