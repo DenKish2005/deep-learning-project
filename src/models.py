@@ -20,6 +20,7 @@ class CompactCNN(nn.Module):
     """
 
     architecture = 'compact_cnn_v1'
+    widths = (32, 64, 128)
 
     def __init__(self, num_classes: int = 10, dropout: float = .2):
         super().__init__()
@@ -31,7 +32,7 @@ class CompactCNN(nn.Module):
         self.num_classes = num_classes
         layers = []
         channels = 3
-        for width in (32, 64, 128):
+        for width in self.widths:
             for _ in range(2):
                 layers.extend([
                     nn.Conv2d(channels, width, 3, stride=1, padding=1, bias=False),
@@ -44,7 +45,7 @@ class CompactCNN(nn.Module):
         self.avgpool = nn.AdaptiveAvgPool2d(1)
         self.flatten = nn.Flatten(1)
         self.dropout = nn.Dropout(dropout)
-        self.classifier = nn.Linear(128, num_classes, bias=True)
+        self.classifier = nn.Linear(self.widths[-1], num_classes, bias=True)
         self.initialize_weights()
 
     def get_extra_state(self) -> dict:
