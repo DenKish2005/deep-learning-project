@@ -303,7 +303,8 @@ def config_hash(cfg: dict) -> str:
     settings = {key: value for key, value in cfg.items() if key not in ('dataset', 'output')}
     settings['dataset'] = {key: value for key, value in dataset.items()
                            if key not in ('root', 'split_path', 'normalization_path')}
-    return json_sha256({'kind': 'csci494-config-v1', 'settings': settings})
+    version = 2 if cfg.get('schema_version') == 2 else 1
+    return json_sha256({'kind': f'csci494-config-v{version}', 'settings': settings})
 
 
 def capture_code_identity(repository: Path) -> dict:
