@@ -10,7 +10,7 @@ from src.config_v2 import (CORE_TRAINING, DATASET, SEEDS, VARIANTS, ZERO_LOSS, r
 from src.corruption_policy_v2 import HOLDOUT
 from src.evaluate import build_conditions
 from src.train_v2 import CHECKPOINT_ROOT, train_run, verify_run
-from src.utils import config_hash, write_json_atomic
+from src.utils import config_hash, sha256_file, write_json_atomic
 
 
 MATRIX = Path('configs/v2/p0.yaml')
@@ -75,18 +75,22 @@ def plan_record(configs):
 
 def run_queue(configs, root, approval, *, verify_only=False):
     core = configs[0]['profile'] == 'core'
+    approval_sha = None
     if core:
         record = verify_approval(approval)
         planned = {run_id(cfg): config_hash(cfg) for cfg in configs}
         if record['runs'] != planned:
             raise ValueError('queue selection differs from the approved run IDs and config hashes')
+        approval_sha = sha256_file(Path(approval))
     root.mkdir(parents=True, exist_ok=True)
     results = {}
     for cfg in configs:
         name = run_id(cfg)
         try:
             if verify_only:
-                verify_run(root / name)
+                manifest = verify_run(root / name)
+                if core and manifest['approval_sha256'] != approval_sha:
+                    raise ValueError(f'run was trained under a different approval: {name}')
             else:
                 train_run(cfg, root=root, approval=approval)
         except (OSError, ValueError, RuntimeError) as exc:

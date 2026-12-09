@@ -1,6 +1,7 @@
 """Deterministic single/paired training, selected checkpoints and run records."""
 
 import argparse
+import csv
 import json
 import math
 from pathlib import Path
@@ -134,6 +135,72 @@ def _train_epochs(model, loaders, config, device, checkpoints, *, last=None, sto
     return history
 
 
+def _verify_training_history(config, manifest, last, best):
+    """Check observed counts and recompute checkpoint selection from validation history."""
+    training = config['training']
+    history = last['history']
+    epochs = training['epochs']
+    if last['epoch'] != epochs or manifest['epochs'] != epochs:
+        raise ValueError('run is incomplete')
+    sizes = (45000, 5000) if config['profile'] == 'core' else (
+        training['train_limit'] or history[0]['num_train'],
+        training['val_limit'] or history[0]['num_val'],
+    )
+    train_size, val_size = sizes
+    if not 1 <= train_size <= 45000 or not 1 <= val_size <= 5000:
+        raise ValueError('invalid train/validation partition sizes')
+    steps = math.ceil(train_size / training['batch_size'])
+    policy = CorruptionPolicyV2(config['policy'])
+    expected_policy = {'events': list(policy.events), 'probabilities': list(policy.probabilities),
+                       'held_out': HOLDOUT.get(policy.mode), 'validation': 'clean'}
+    if manifest['policy'] != expected_policy:
+        raise ValueError('recorded train/validation policy differs from the configured policy')
+    selected = None
+    best_score = (-1., -math.inf)
+    for row in history:
+        epoch = row['epoch']
+        if (row['num_train'], row['num_val'], row['optimizer_steps']) != (train_size, val_size, steps):
+            raise ValueError(f'incorrect partition or optimizer step budget at epoch {epoch}')
+        expected_lr = .5 * training['lr'] * (1 + math.cos(math.pi * (epoch - 1) / epochs))
+        if not math.isclose(row['learning_rate'], expected_lr, rel_tol=1e-12, abs_tol=0.):
+            raise ValueError(f'learning rate differs from the cosine schedule at epoch {epoch}')
+        counts = json.loads(row['train_event_counts'])
+        if (not isinstance(counts, dict) or set(counts) != set(policy.events)
+                or any(type(value) is not int or value < 0 for value in counts.values())
+                or sum(counts.values()) != train_size):
+            raise ValueError(f'invalid train event counts at epoch {epoch}')
+        accuracy, loss = row['val_accuracy'], row['val_loss']
+        if not 0 <= accuracy <= 1 or not math.isfinite(loss) or loss < 0:
+            raise ValueError(f'invalid validation metrics at epoch {epoch}')
+        score = accuracy, -loss
+        if score > best_score:
+            selected, best_score = row, score
+        if row['best_epoch'] != selected['epoch']:
+            raise ValueError(f'checkpoint selection differs from validation history at epoch {epoch}')
+    if (best['epoch'], last['best_epoch'], manifest['best_epoch']) != (selected['epoch'],) * 3:
+        raise ValueError('best checkpoint has the wrong selected epoch')
+    expected_metrics = selected['val_accuracy'], selected['val_loss']
+    if ((best['val_accuracy'], best['val_loss']) != expected_metrics
+            or (last['best_val_accuracy'], last['best_val_loss']) != expected_metrics):
+        raise ValueError('best checkpoint metrics differ from validation history')
+    total = epochs * steps
+    state = last['optimizer']['state']
+    scheduler = last['scheduler']
+    if (manifest['optimizer_steps'] != total or not state
+            or any(float(entry['step']) != total for entry in state.values())):
+        raise ValueError('optimizer state disagrees with the completed update budget')
+    if (scheduler['last_epoch'] != epochs or scheduler['T_max'] != epochs
+            or scheduler['_last_lr'] != [0.]):
+        raise ValueError('scheduler state disagrees with the completed cosine schedule')
+
+
+def _same_state_value(actual, expected):
+    if isinstance(actual, torch.Tensor) or isinstance(expected, torch.Tensor):
+        return (isinstance(actual, torch.Tensor) and isinstance(expected, torch.Tensor)
+                and actual.dtype == expected.dtype and torch.equal(actual, expected))
+    return actual == expected
+
+
 def verify_run(directory):
     directory = Path(directory)
     manifest = json.loads((directory / 'run_manifest.json').read_text(encoding='utf-8'))
@@ -153,8 +220,18 @@ def verify_run(directory):
         raise ValueError(f'run intent differs from finalized manifest: {directory}')
     best = load_checkpoint(directory / 'best.pt', identity=identity, kind='best')
     last = load_checkpoint(directory / 'last.pt', identity=identity, kind='last')
-    if last['epoch'] != config['training']['epochs'] or best['epoch'] != last['best_epoch']:
-        raise ValueError(f'run is incomplete or best checkpoint has the wrong epoch: {directory}')
+    _verify_training_history(config, manifest, last, best)
+    expected = last['best_model']
+    if best['model'].keys() != expected.keys() or any(
+        not _same_state_value(value, expected[name]) for name, value in best['model'].items()
+    ):
+        raise ValueError(f'best weights differ from the selected model in last.pt: {directory}')
+    generated = CheckpointRun(directory, identity, config).history_rows(last)
+    expected_csv = [{key: '' if value is None else str(value) for key, value in row.items()}
+                    for row in generated]
+    with (directory / 'history.csv').open(encoding='utf-8', newline='') as stream:
+        if list(csv.DictReader(stream)) != expected_csv:
+            raise ValueError(f'history.csv differs from last.pt: {directory}')
     return manifest
 
 

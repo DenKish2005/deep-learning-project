@@ -141,13 +141,7 @@ class CheckpointRun:
         save_checkpoint_atomic(self.directory / 'last.pt', last)
         self.sync_outputs(last, rewrite_best=improved)
 
-    def sync_outputs(self, last: dict, *, rewrite_best: bool = True) -> None:
-        """Materialize outputs from the authoritative completed epoch in last.pt."""
-        if rewrite_best:
-            best = {'schema_version': 1, 'kind': 'best', 'identity': self.identity,
-                    'config': self.config, 'epoch': last['best_epoch'], 'model': last['best_model'],
-                    'val_accuracy': last['best_val_accuracy'], 'val_loss': last['best_val_loss']}
-            save_checkpoint_atomic(self.directory / 'best.pt', best)
+    def history_rows(self, last: dict) -> list[dict]:
         metadata = {
             'schema_version': 1, 'experiment_id': self.identity['run_id'],
             'model_name': self.identity['model_name'], 'seed': self.identity['seed'],
@@ -155,7 +149,16 @@ class CheckpointRun:
             'git_sha': self.identity['git_sha'], 'device': self.identity['device'],
             'environment_id': self.identity['environment_id'],
         }
-        rows = [{**metadata, **row} for row in last['history']]
+        return [{**metadata, **row} for row in last['history']]
+
+    def sync_outputs(self, last: dict, *, rewrite_best: bool = True) -> None:
+        """Materialize outputs from the authoritative completed epoch in last.pt."""
+        if rewrite_best:
+            best = {'schema_version': 1, 'kind': 'best', 'identity': self.identity,
+                    'config': self.config, 'epoch': last['best_epoch'], 'model': last['best_model'],
+                    'val_accuracy': last['best_val_accuracy'], 'val_loss': last['best_val_loss']}
+            save_checkpoint_atomic(self.directory / 'best.pt', best)
+        rows = self.history_rows(last)
         with _atomic_output(self.directory / 'history.csv', 'w') as stream:
             writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
             writer.writeheader()
