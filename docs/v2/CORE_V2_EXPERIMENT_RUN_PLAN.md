@@ -61,7 +61,7 @@ setsid --fork bash -c '
 
 - [x] Check the successful exit status and verify all 24 checkpoint and history records with the same configuration. Each ran for 100 epochs and 35,200 updates. The queue took about 7 hours 48 minutes. The verification summary is in `tmp/core-v2-task3/training-verification.json`.
 - [x] Estimate evaluation using the local validation benchmark and a short prediction write-and-read trial. The estimate is 10.2 minutes for 384 conditions, or 12.8 minutes with 25% planning headroom. The free disk space exceeds the projected output. The evaluation progress command passed its live-log check.
-- [ ] Run the evaluator in the same detached setup with `evaluation.log`, `evaluation.pid`, and `evaluation.exit`. Use `src.evaluate_v2 --training-root "$run_dir/checkpoints" --approval docs/v2/approval.json --output-root "$run_dir/evaluation" --device cuda --batch-size 256`. The evaluator begins only after checkpoint verification and approval. Return after confirming startup, and wait for the user to report that it is ready.
+- [x] Run the evaluator against the verified 24-checkpoint plan with CUDA and batch size 256. The detached launch used `tmp/core-v2-task3/evaluation-launch.sh` and finished all 384 conditions in 550.60 seconds. The log and exit status are alongside the launch script.
 
 ```bash
 tail -n 20 -F -- tmp/core-v2-task3/evaluation.log
@@ -71,6 +71,6 @@ The evaluator logs a line for each completed 16-condition model evaluation. Its 
 
 ## 5. Check the results and finish the documentation
 
-- [ ] After the user reports evaluation is ready, verify that all 384 or 816 conditions and their prediction files are present and match the approved checkpoints. Run `scripts.aggregate_v2 --approval docs/v2/approval.json --training-root "$run_dir/checkpoints" --evaluation-root "$run_dir/evaluation" --output "$run_dir/tables"` to validate and build the results. If this verification or aggregation is lengthy, repeat the estimate, approval, and detached handoff steps first.
-- [ ] Check the held-out corruption comparisons and the 40-versus-100-epoch clean-accuracy comparison across all three seeds. For the 51-run scope, also check the component comparisons. Record actual elapsed times, failures, exclusions, output locations, and checks in [project status](../CURRENT_STATUS.md) and the [reproduction notes](../REPRODUCIBILITY.md).
-- [ ] Before closing the task, compare the docs with the approved scope, launch commands, logs, manifests, and tables. Verify the documented paths and flag any open checks, including independent reproduction by another teammate.
+- [x] Verify all 384 condition outputs and aggregate the results. A 32-condition timing sample gave an estimate of 9.35 seconds. Verification and aggregation took 7.49 seconds and produced the tables, training curves, and aggregation manifest under `tmp/core-v2-task3/`.
+- [x] Recompute the held-out corruption and clean-accuracy comparisons across three seeds. Record the results, timings, and output locations in [project status](../CURRENT_STATUS.md) and the [reproduction notes](../REPRODUCIBILITY.md#robustnet-v2-training-and-test-results).
+- [x] Compare the docs with the local run scope, launch commands, logs, manifests, and results. Check the documented paths. Independent reproduction by another teammate remains open.

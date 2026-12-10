@@ -474,8 +474,7 @@ reader with 32 known-identical evaluation files using the original local
 archive as the fixture.
 
 The CPU replay files and their publication manifest describe Git revision
-`a843a1a`. Use that revision when verifying the archived publication hashes for
-the two scripts extended by the original-prediction workflow.
+`a843a1a`. Use that revision when verifying the archived publication hashes.
 
 ### RobustNet V2 local GPU pilots
 
@@ -555,7 +554,7 @@ after the initiating command returned. The progress viewer followed live
 updates to `training.log`. The training selection used the checked 24-run
 plan. The log records each completed epoch.
 
-### RobustNet V2 training completion and evaluation estimate
+### RobustNet V2 training and test results
 
 The 24-run training queue finished at 11:59 on December 10 (Asia/Almaty),
 about 7 hours 48 minutes after launch. Its exit status was zero and the
@@ -567,12 +566,52 @@ validation images. The local artifacts are in `tmp/core-v2-task3/`.
   records. `training-verification.json` records the verification summary.
 - `evaluation-timing-validation/` holds a write-and-read timing trial on 512
   frozen validation IDs. It uses two trained checkpoints and two conditions.
-- `evaluation-estimate.json` projects 10.2 minutes for 384 test conditions,
-  including checkpoint setup and prediction writing and verification. A 25%
-  allowance gives 12.8 minutes. The projected output fits in about 0.3 GiB.
+- `evaluation-estimate.json` projected 10.2 minutes for 384 test conditions,
+  or 12.8 minutes with the planning allowance. The evaluation finished at
+  16:22 (Asia/Almaty) in 550.60 seconds with exit status zero.
+- `evaluation/` holds 24 manifests and 384 prediction archives. Aggregation
+  verified their hashes, reconstructed metrics from the saved scores, and
+  checked that the same inputs and labels were used across models. This covered
+  3,840,000 predictions for 10,000 test images under 384 model and condition
+  combinations. The 32-condition timing sample projected 9.35 seconds for
+  aggregation. The actual run took 7.49 seconds.
 
-Test evaluation is awaiting launch confirmation. The tested progress command
-is in the [run plan](v2/CORE_V2_EXPERIMENT_RUN_PLAN.md#4-verify-training-then-hand-off-evaluation).
+| Held-out corruption | Paired-training baseline | Full RobustNet V2 | Paired change, percentage points |
+| --- | ---: | ---: | ---: |
+| Noise | 41.77% | 44.48% | +2.70 |
+| Blur | 49.42% | 49.30% | −0.12 |
+| Darkening | 85.07% | 85.06% | −0.01 |
+
+The mean change across the nine matched seed and family pairs was **+0.86
+percentage points**, below the protocol's +3-point reference. The sample
+standard deviation of the three seed averages was 1.40 points. Family deltas
+are calculated from unrounded values. The evaluation uses the previously
+examined CIFAR-10 test set. Independent replay remains open.
+
+| Training budget | Clean CNN accuracy | Robust CNN accuracy | Robust minus Clean, percentage points |
+| --- | ---: | ---: | ---: |
+| 40 epochs | 87.17% | 86.60% | −0.57 |
+| 100 epochs | 88.56% | 88.13% | −0.43 |
+
+The gap persisted at 100 epochs and narrowed by 0.15 percentage points on
+average. The 100-epoch gap was negative for all three seeds. Both budgets
+started from scratch and used their respective cosine schedules.
+
+The results directory contains `tables/primary_overall.csv`,
+`tables/paired_summary.csv`, `tables/f03_clean_gap_summary.csv`, and
+`figures/validation_100_epochs.png`. To verify the evidence and regenerate
+the tables and figure from the repository root, use a fresh output parent.
+
+```bash
+run_dir=tmp/core-v2-task3
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -m scripts.aggregate_v2 \
+  --local-plan "$run_dir/launch-plan.json" --training-root "$run_dir/checkpoints" \
+  --evaluation-root "$run_dir/evaluation" --output "$run_dir/rebuilt/tables"
+```
+
+`tables/local_aggregation_manifest.json` records the exact plan digest and
+the hashes of the tables and figure. The 25 focused evaluation, aggregation,
+and training-related tests passed.
 
 ## Provenance и verification
 

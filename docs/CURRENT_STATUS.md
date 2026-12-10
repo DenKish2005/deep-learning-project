@@ -1,15 +1,21 @@
 # CURRENT PROJECT STATUS
 
-## RobustNet V2 training complete — 10.12.2026
+## RobustNet V2 local results — 10.12.2026
 
 All 24 selected training runs finished in about 7 hours 48 minutes. Each
 completed 100 epochs and 35,200 optimizer updates. The checkpoint verifier
-passed all 24 runs, including clean-validation checkpoint selection. The
-checkpoints, histories, and verification summary are under `tmp/core-v2-task3/`.
+passed all 24 runs, including clean-validation checkpoint selection. Test
+evaluation took about 9 minutes 11 seconds and all 384 conditions passed
+verification. The artifacts are under `tmp/core-v2-task3/`.
 
-The 384-condition evaluation is estimated at 10.2 minutes, or 12.8 minutes
-with planning headroom. The estimate uses validation data. Test evaluation
-is awaiting launch confirmation. [Run plan and progress commands](v2/CORE_V2_EXPERIMENT_RUN_PLAN.md).
+Across the three seeds and three held-out corruption families, Full RobustNet
+V2 gained 0.86 percentage points over the paired-training baseline. Noise
+showed the largest improvement at 2.70 points. On clean images at 100 epochs,
+Clean CNN reached 88.56% and Robust CNN reached 88.13%. The difference narrowed
+from 0.57 points at 40 epochs to 0.43 points at 100 epochs.
+
+[Results and reproduction](REPRODUCIBILITY.md#robustnet-v2-training-and-test-results) ·
+[Completed run plan](v2/CORE_V2_EXPERIMENT_RUN_PLAN.md).
 
 ## RobustNet V2 local GPU pilots — 10.12.2026
 

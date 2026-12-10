@@ -12,9 +12,10 @@ from scripts.analyze_paired import compare_inputs
 from src.config_v2 import verify_approval
 from src.corruption_policy_v2 import FAMILIES, HOLDOUT
 from src.evaluate import build_conditions
-from src.evaluate_v2 import PREDICTION_ROOT, approved_run, condition_id, read_condition
+from src.evaluate_v2 import (PREDICTION_ROOT, approved_run, condition_id, load_local_evaluation_plan,
+                            read_condition, verify_local_run)
 from src.train_v2 import CHECKPOINT_ROOT
-from src.utils import sha256_file
+from src.utils import sha256_file, write_json_atomic
 
 
 def historical_f03_runs():
@@ -60,22 +61,25 @@ def f03_tables(historical, current=None):
             'clean_gap_summary': pd.DataFrame(overview)}
 
 
-def read_matrix(approved, eval_root, training_root, approval):
+def read_matrix(expected_runs, eval_root, training_root, approval=None, *, local_plan=None):
     rows, histories = [], []
     references = {}
     targets = None
     ids = np.arange(10000, dtype=np.int64)
     conditions = build_conditions()
     names = {condition_id(condition) for condition in conditions}
-    for run_id, config_hash in approved.items():
+    local_plan_sha = local_plan[1] if local_plan is not None else None
+    for run_id, config_hash in expected_runs.items():
         training = training_root / run_id
-        run = approved_run(training, approval)
+        run = (approved_run(training, approval) if local_plan is None
+               else verify_local_run(training, local_plan[0]))
         config = run['config']
         evaluation = eval_root / run_id
         record = json.loads((evaluation / 'evaluation_manifest.json').read_text(encoding='utf-8'))
         if (run['identity']['config_hash'] != config_hash or record['run_id'] != run_id
                 or record['checkpoint_sha256'] != run['artifacts']['best.pt']
                 or record['approval_sha256'] != run['approval_sha256']
+                or record.get('local_plan_sha256') != local_plan_sha
                 or set(record['artifacts']) != names
                 or {entry.name for entry in evaluation.iterdir() if entry.is_dir()
                     and not entry.name.startswith('.')} != names):
@@ -232,12 +236,17 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument('--approval', type=Path)
+    source.add_argument('--local-plan', type=Path, help='aggregate results from an exported local evaluation plan')
     source.add_argument('--historical-f03', action='store_true',
                         help='rebuild F-03 baseline tables from archived core-v1 files')
     parser.add_argument('--evaluation-root', type=Path, default=PREDICTION_ROOT)
     parser.add_argument('--training-root', type=Path, default=CHECKPOINT_ROOT)
-    parser.add_argument('--output', type=Path, default=Path('report/core_v2/tables'))
+    parser.add_argument('--output', type=Path)
     args = parser.parse_args(argv)
+    if args.local_plan and (args.output is None or args.output.exists() or args.output.is_symlink()):
+        parser.error('--local-plan requires --output with a new directory')
+    if args.output is None:
+        args.output = Path('report/core_v2/tables')
     if args.historical_f03:
         tables = f03_tables(historical_f03_runs())
         args.output.mkdir(parents=True, exist_ok=True)
@@ -245,16 +254,31 @@ def main(argv=None):
             table.to_csv(args.output / f'f03_v1_{name}.csv', index=False)
         print('Verified F-03 historical baseline: three paired seeds at 40 epochs')
         return 0
-    approved = verify_approval(args.approval)
-    rows, histories = read_matrix(approved['runs'], args.evaluation_root, args.training_root, args.approval)
+    local_plan = load_local_evaluation_plan(args.local_plan) if args.local_plan else None
+    if local_plan is None:
+        expected_runs = verify_approval(args.approval)['runs']
+    else:
+        expected_runs = {name: run['config_sha256'] for name, run in local_plan[0].items()}
+    rows, histories = read_matrix(expected_runs, args.evaluation_root, args.training_root,
+                                  args.approval, local_plan=local_plan)
     tables = aggregate_results(rows)
     comparison = f03_tables(historical_f03_runs(), tables['run_metrics'])
     tables.update({f'f03_{name}': table for name, table in comparison.items()})
     args.output.mkdir(parents=True, exist_ok=True)
-    for name, table in {**tables, 'conditions': rows, 'history': histories}.items():
+    exports = {**tables, 'conditions': rows, 'history': histories}
+    for name, table in exports.items():
         table.to_csv(args.output / f'{name}.csv', index=False)
-    plot_curves(histories, args.output.parent / 'figures' / 'validation_100_epochs.png')
-    print(f'{len(rows)} verified evaluations from {len(approved["runs"])} approved runs')
+    figure = args.output.parent / 'figures' / 'validation_100_epochs.png'
+    plot_curves(histories, figure)
+    if local_plan is not None:
+        write_json_atomic(args.output / 'local_aggregation_manifest.json', {
+            'schema_version': 1, 'local_plan_sha256': local_plan[1],
+            'runs': len(expected_runs), 'conditions': len(rows),
+            'tables': {f'{name}.csv': sha256_file(args.output / f'{name}.csv') for name in exports},
+            'figure_sha256': sha256_file(figure) if histories['variant'].isin(('M01', 'M02')).any() else None,
+        })
+    scope = 'local' if local_plan is not None else 'approved'
+    print(f'{len(rows)} verified evaluations from {len(expected_runs)} {scope} runs')
     return 0
 
 

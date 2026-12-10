@@ -9,7 +9,7 @@ import torch
 from torch import nn
 
 from scripts.aggregate_v2 import aggregate_results, f03_tables, historical_f03_runs
-from scripts import analyze_paired
+from scripts import aggregate_v2, analyze_paired
 from scripts.analyze_paired import compare_inputs, paired_groups, replay_differences
 from scripts.paired_figures import example_pixels
 from scripts.run_v2 import build_plan, plan_record
@@ -233,7 +233,51 @@ def test_replay_cli_exports_only_mismatches_by_original_id(tmp_path, monkeypatch
         assert list(reader) == []
 
 
-def test_v2_checkpoint_evaluation_and_resume_on_synthetic_partition(tmp_path, monkeypatch):
+def test_local_evaluation_plan_checks_config_and_excludes_approved_checkpoints(tmp_path, monkeypatch):
+    config, = build_plan(variants=['M01'], seeds=[42], device='cpu')
+    plan = plan_record([config])
+    path = tmp_path / 'plan.json'
+    path.write_text(json.dumps(plan), encoding='utf-8')
+    runs, digest = evaluate_v2.load_local_evaluation_plan(path)
+    assert runs == plan['runs'] and digest == sha256_file(path)
+    name, = runs
+    run = {'config': config, 'identity': {'config_hash': runs[name]['config_sha256']},
+           'approval_sha256': None}
+    monkeypatch.setattr(evaluate_v2, 'verify_run', lambda _: run)
+    assert evaluate_v2.verify_local_run(tmp_path / name, runs) == run
+    with pytest.raises(ValueError, match='absent from the local evaluation plan'):
+        evaluate_v2.verify_local_run(tmp_path / 'another-run', runs)
+    run['approval_sha256'] = 'a' * 64
+    with pytest.raises(ValueError, match='does not match the local evaluation plan'):
+        evaluate_v2.verify_local_run(tmp_path / name, runs)
+    plan['runs'][name]['config_sha256'] = '0' * 64
+    path.write_text(json.dumps(plan), encoding='utf-8')
+    with pytest.raises(ValueError, match='mismatched run ID or config digest'):
+        evaluate_v2.load_local_evaluation_plan(path)
+
+
+def test_local_aggregation_rejects_a_different_evaluation_plan(tmp_path, monkeypatch):
+    config, = build_plan(variants=['M01'], seeds=[42], device='cpu')
+    planned = plan_record([config])['runs']
+    name, = planned
+    config_digest = planned[name]['config_sha256']
+    checkpoint_digest = '1' * 64
+    run = {'config': config, 'identity': {'config_hash': config_digest},
+           'artifacts': {'best.pt': checkpoint_digest}, 'approval_sha256': None}
+    monkeypatch.setattr(aggregate_v2, 'verify_local_run', lambda *_: run)
+    evaluation = tmp_path / 'evaluations'
+    (evaluation / name).mkdir(parents=True)
+    (evaluation / name / 'evaluation_manifest.json').write_text(json.dumps({
+        'run_id': name, 'checkpoint_sha256': checkpoint_digest,
+        'approval_sha256': None, 'local_plan_sha256': '2' * 64,
+    }), encoding='utf-8')
+    with pytest.raises(ValueError, match='inconsistent evaluation matrix'):
+        aggregate_v2.read_matrix({name: config_digest}, evaluation, tmp_path / 'training',
+                                 local_plan=(planned, '3' * 64))
+
+
+@pytest.mark.parametrize('local', [False, True])
+def test_v2_checkpoint_evaluation_and_resume_on_synthetic_partition(tmp_path, monkeypatch, local):
     class SyntheticPartition:
         train = False
         data = np.random.default_rng(3).integers(0, 256, (4, 32, 32, 3), dtype=np.uint8)
@@ -256,15 +300,20 @@ def test_v2_checkpoint_evaluation_and_resume_on_synthetic_partition(tmp_path, mo
                              normalization_sha256=sha256_file(normalization))
     artifact = '1' * 64
     run = {'config': config, 'artifacts': {'best.pt': artifact},
-           'identity': {'config_hash': artifact}, 'approval_sha256': artifact}
+           'identity': {'config_hash': artifact}, 'approval_sha256': None if local else artifact}
     state = {'model': make_model(config).state_dict()}
     monkeypatch.setattr(evaluate_v2, 'approved_run', lambda *_: run)
     monkeypatch.setattr(evaluate_v2, 'load_checkpoint', lambda *a, **k: state)
     monkeypatch.setattr(evaluate_v2, 'load_cifar10', lambda *a, **k: base)
     monkeypatch.setattr(evaluate_v2, 'TEST_SHA256', sha256_file(test_file))
     options = {'device': 'cpu', 'batch_size': 2}
+    if local:
+        monkeypatch.setattr(evaluate_v2, 'verify_run', lambda _: run)
+        options['local_plan'] = ({'run': {'config': config, 'config_sha256': artifact}}, '2' * 64)
     first = evaluate_v2.evaluate_run(tmp_path / 'run', tmp_path / 'out', None, **options)
     assert len(first['artifacts']) == 16
+    assert first.get('local_plan_sha256') == ('2' * 64 if local else None)
+    assert first['approval_sha256'] == (None if local else artifact)
     assert evaluate_v2.evaluate_run(tmp_path / 'run', tmp_path / 'out', None, **options) == first
     with pytest.raises(ValueError, match='original backend'):
-        evaluate_v2.evaluate_run(tmp_path / 'run', tmp_path / 'out', None, device='cpu', batch_size=4)
+        evaluate_v2.evaluate_run(tmp_path / 'run', tmp_path / 'out', None, **{**options, 'batch_size': 4})

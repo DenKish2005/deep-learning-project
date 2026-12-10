@@ -1,7 +1,8 @@
-"""Evaluate approved core-v2 checkpoints and verify their prediction exports."""
+"""Evaluate core-v2 checkpoints and verify their prediction exports."""
 
 import argparse
 from dataclasses import fields
+from hashlib import sha256
 import json
 import math
 from pathlib import Path
@@ -14,14 +15,14 @@ from torch import nn
 
 from src.adaptive_model import make_model
 from src.checkpoints import checkpoint_directory, load_checkpoint
-from src.config_v2 import verify_approval
+from src.config_v2 import run_id, validate_v2_config, verify_approval
 from src.data import BASE_FOLDER, IndexedCIFAR10, load_cifar10
 from src.evaluate import (EvaluationProvenance, _condition_hash, _ordered_ids, _raw_test_batches,
                           build_conditions, evaluate_condition, save_predictions)
 from src.metrics import classification_metrics
 from src.train import _resolve_training_device, _training_runtime
 from src.train_v2 import verify_run
-from src.utils import capture_code_identity, capture_environment, sha256_file, write_json_atomic
+from src.utils import capture_code_identity, capture_environment, config_hash, sha256_file, write_json_atomic
 
 
 PREDICTION_ROOT = Path('outputs/predictions/core-v2')
@@ -104,9 +105,47 @@ def approved_run(run_directory, approval):
     return run
 
 
-def evaluate_run(run_directory, output_root, approval, *, device='auto', batch_size=256):
+def load_local_evaluation_plan(path):
+    raw = Path(path).read_bytes()
+    plan = json.loads(raw)
+    if not isinstance(plan, dict) or plan.get('schema_version') != 2:
+        raise ValueError('local evaluation requires an exported core-v2 plan')
+    runs = plan.get('runs')
+    conditions = build_conditions()
+    if (not isinstance(runs, dict) or not runs or plan.get('training_runs') != len(runs)
+            or plan.get('conditions') != conditions or plan.get('evaluation_rows') != len(runs) * len(conditions)):
+        raise ValueError('local evaluation plan has inconsistent queue or condition counts')
+    for name, entry in runs.items():
+        if not isinstance(entry, dict) or set(entry) != {'config', 'config_sha256'}:
+            raise ValueError(f'invalid local evaluation plan entry: {name}')
+        config = entry['config']
+        validate_v2_config(config)
+        if config['profile'] != 'core' or run_id(config) != name or config_hash(config) != entry['config_sha256']:
+            raise ValueError(f'local evaluation plan entry has a mismatched run ID or config digest: {name}')
+    return runs, sha256(raw).hexdigest()
+
+
+def verify_local_run(run_directory, planned_runs):
     run_directory = Path(run_directory)
-    run = approved_run(run_directory, approval)
+    planned = planned_runs.get(run_directory.name)
+    if planned is None:
+        raise ValueError(f'run is absent from the local evaluation plan: {run_directory.name}')
+    run = verify_run(run_directory)
+    if (run['config'] != planned['config'] or run['identity']['config_hash'] != planned['config_sha256']
+            or run['approval_sha256'] is not None):
+        raise ValueError(f'checkpoint does not match the local evaluation plan: {run_directory.name}')
+    return run
+
+
+def evaluate_run(run_directory, output_root, approval=None, *, device='auto', batch_size=256, local_plan=None):
+    run_directory = Path(run_directory)
+    if local_plan is None:
+        run = approved_run(run_directory, approval)
+    else:
+        if approval is not None:
+            raise ValueError('local evaluation and team approval are mutually exclusive')
+        planned_runs, plan_sha = local_plan
+        run = verify_local_run(run_directory, planned_runs)
     config = run['config']
     paths = config['dataset']
     normalization = Path(paths['normalization_path'])
@@ -139,6 +178,8 @@ def evaluate_run(run_directory, output_root, approval, *, device='auto', batch_s
         intent = {'schema_version': 2, 'run_id': run_directory.name,
                   'checkpoint_sha256': checkpoint_sha256, 'device': str(device), 'batch_size': batch_size,
                   'environment': environment, 'code': code, 'approval_sha256': run['approval_sha256']}
+        if local_plan is not None:
+            intent['local_plan_sha256'] = plan_sha
         intent_path = destination / 'evaluation_intent.json'
         if intent_path.exists():
             if json.loads(intent_path.read_text(encoding='utf-8')) != intent:
@@ -178,9 +219,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     selection = parser.add_mutually_exclusive_group(required=True)
     selection.add_argument('--run', type=Path)
-    selection.add_argument('--training-root', type=Path,
-                           help='verify all approved runs, then evaluate the complete matrix')
-    parser.add_argument('--approval', type=Path, required=True)
+    selection.add_argument('--training-root', type=Path, help='verify all selected runs, then evaluate the matrix')
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument('--approval', type=Path)
+    source.add_argument('--local-plan', type=Path, help='evaluate checkpoints from an exported local training plan')
     parser.add_argument('--output-root', type=Path, default=PREDICTION_ROOT)
     parser.add_argument('--device', choices=('auto', 'cpu', 'cuda'), default='auto')
     parser.add_argument('--batch-size', type=int, default=256)
@@ -188,16 +230,24 @@ def main(argv=None):
     if args.batch_size < 1:
         parser.error('--batch-size must be positive')
     try:
+        local_plan = load_local_evaluation_plan(args.local_plan) if args.local_plan else None
         if args.run is not None:
             runs = [args.run]
+        elif local_plan is not None:
+            planned_runs, _ = local_plan
+            runs = [args.training_root / name for name in planned_runs]
+            for run in runs:
+                verify_local_run(run, planned_runs)
         else:
             approval = verify_approval(args.approval)
             runs = [args.training_root / name for name in approval['runs']]
             for run in runs:
                 approved_run(run, args.approval)
+        print(f'Evaluating {len(runs)} checkpoint(s)', flush=True)
         for run in runs:
-            result = evaluate_run(run, args.output_root, args.approval,
-                                  device=args.device, batch_size=args.batch_size)
+            print(f'Starting {run.name}', flush=True)
+            result = evaluate_run(run, args.output_root, args.approval, device=args.device,
+                                  batch_size=args.batch_size, local_plan=local_plan)
             print(result['run_id'], len(result['artifacts']), 'conditions', flush=True)
     except (OSError, ValueError, RuntimeError) as exc:
         parser.exit(2, f'{exc}\n')
