@@ -542,6 +542,38 @@ The script writes `local-full-pilots.csv`, `local-queue-budget.csv`, and
 `local-budget-summary.json` in that Git-ignored directory. The summary records
 input hashes, the elapsed times, and the proxy choices.
 
+### RobustNet V2 experiment preflight
+
+The [experiment run plan](v2/CORE_V2_EXPERIMENT_RUN_PLAN.md) records the local
+launch and progress commands. In the Git-ignored directory `tmp/core-v2-task3/`,
+`reduced-p0_plan.json` and `full-p0_plan.json` are the checked dry runs. The
+`preflight.json` file records the CUDA check, data checks, storage estimate,
+and runtime projections recomputed from the local pilot measurements.
+
+The detached launch probe used `setsid --fork` and wrote a log and exit status
+after the initiating command returned. The progress viewer followed live
+updates to `training.log`. The training selection used the checked 24-run
+plan. The log records each completed epoch.
+
+### RobustNet V2 training completion and evaluation estimate
+
+The 24-run training queue finished at 11:59 on December 10 (Asia/Almaty),
+about 7 hours 48 minutes after launch. Its exit status was zero and the
+checkpoint verifier passed all 24 runs in 4.38 seconds. Each run completed
+100 epochs and 35,200 updates on the frozen 45,000 training and 5,000
+validation images. The local artifacts are in `tmp/core-v2-task3/`.
+
+- `checkpoints/` holds the selected and resume weights, histories, and queue
+  records. `training-verification.json` records the verification summary.
+- `evaluation-timing-validation/` holds a write-and-read timing trial on 512
+  frozen validation IDs. It uses two trained checkpoints and two conditions.
+- `evaluation-estimate.json` projects 10.2 minutes for 384 test conditions,
+  including checkpoint setup and prediction writing and verification. A 25%
+  allowance gives 12.8 minutes. The projected output fits in about 0.3 GiB.
+
+Test evaluation is awaiting launch confirmation. The tested progress command
+is in the [run plan](v2/CORE_V2_EXPERIMENT_RUN_PLAN.md#4-verify-training-then-hand-off-evaluation).
+
 ## Provenance и verification
 
 ### Local synthetic run records (REPRO-001)

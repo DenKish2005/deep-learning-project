@@ -74,6 +74,26 @@ def test_core_requires_team_approval():
         train_v2.train_run(cfg, root=Path('tmp/unused'))
 
 
+def test_local_core_queue_passes_no_approval_digest(tmp_path, monkeypatch):
+    config = run_v2.build_plan(variants=['M01'], seeds=[42], device='cpu')[0]
+    calls = []
+
+    def capture_training(cfg, directory, device, approval_sha, stop_after):
+        calls.append((cfg, directory, approval_sha))
+
+    monkeypatch.setattr(train_v2, '_train_locked', capture_training)
+    root = tmp_path / 'runs'
+    with pytest.raises(ValueError, match='team approval'):
+        run_v2.run_queue([config], root, None)
+    assert run_v2.run_queue([config], root, None, local_training=True)
+    assert calls == [(config, root / run_id(config), None)]
+
+    monkeypatch.setattr(run_v2, 'verify_run', lambda _: {'approval_sha256': None})
+    assert run_v2.run_queue([config], root, None, verify_only=True, local_training=True)
+    with pytest.raises(ValueError, match='no approval file'):
+        run_v2.run_queue([config], root, tmp_path / 'approval.json', local_training=True)
+
+
 def test_core_acceptance_recomputes_budget_policy_and_checkpoint_selection():
     config = run_v2.build_plan(variants=['L03'], seeds=[42])[0]
     policy = CorruptionPolicyV2(config['policy'])

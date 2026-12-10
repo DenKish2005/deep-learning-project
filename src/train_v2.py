@@ -235,25 +235,30 @@ def verify_run(directory):
     return manifest
 
 
-def train_run(config, *, root=CHECKPOINT_ROOT, approval=None, stop_after=None):
+def train_run(config, *, root=CHECKPOINT_ROOT, approval=None, stop_after=None, local_training=False):
     validate_v2_config(config)
-    if config['profile'] == 'core':
+    core = config['profile'] == 'core'
+    if local_training and (not core or approval is not None):
+        raise ValueError('local training requires a core config and no approval file')
+    approval_sha = None
+    if core and not local_training:
         verify_approval(approval, config)
+        approval_sha = sha256_file(approval)
     if stop_after is not None and not 1 <= stop_after <= config['training']['epochs']:
         raise ValueError('stop_after must name an epoch in the configured schedule')
     directory = Path(root) / run_id(config)
     with checkpoint_directory(directory, resume=directory.exists()):
         if (directory / 'run_manifest.json').exists():
             manifest = verify_run(directory)
-            if config['profile'] == 'core' and manifest['approval_sha256'] != sha256_file(approval):
+            if core and manifest['approval_sha256'] != approval_sha:
                 raise ValueError(f'run was trained under a different approval: {directory}')
             return manifest
         device = _resolve_training_device(config)
         with _training_runtime(device, config['seed']):
-            return _train_locked(config, directory, device, approval, stop_after)
+            return _train_locked(config, directory, device, approval_sha, stop_after)
 
 
-def _train_locked(config, directory, device, approval, stop_after):
+def _train_locked(config, directory, device, approval_sha, stop_after):
     env = capture_environment(device, num_workers=config['runtime']['num_workers'])
     model = make_model(config)
     runtime_config = {**config, 'runtime': {**config['runtime'], 'device': str(device)}}
@@ -274,7 +279,7 @@ def _train_locked(config, directory, device, approval, stop_after):
                    'held_out': HOLDOUT.get(policy.mode), 'validation': 'clean'},
         'cost': {**model_cost(model), 'views': config['views'],
                  'forward_calls_per_update': 1, 'batch_norm': 'joint' if config['views'] == 2 else 'single'},
-        'approval_sha256': sha256_file(approval) if config['profile'] == 'core' else None,
+        'approval_sha256': approval_sha,
     }
     intent_path = directory / 'intent.json'
     if intent_path.exists():

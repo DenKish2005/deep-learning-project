@@ -73,10 +73,12 @@ def plan_record(configs):
             'runs': {run_id(cfg): {'config_sha256': config_hash(cfg), 'config': cfg} for cfg in configs}}
 
 
-def run_queue(configs, root, approval, *, verify_only=False):
+def run_queue(configs, root, approval, *, verify_only=False, local_training=False):
     core = configs[0]['profile'] == 'core'
+    if local_training and (not core or approval is not None):
+        raise ValueError('local training requires a core queue and no approval file')
     approval_sha = None
-    if core:
+    if core and not local_training:
         record = verify_approval(approval)
         planned = {run_id(cfg): config_hash(cfg) for cfg in configs}
         if record['runs'] != planned:
@@ -92,7 +94,7 @@ def run_queue(configs, root, approval, *, verify_only=False):
                 if core and manifest['approval_sha256'] != approval_sha:
                     raise ValueError(f'run was trained under a different approval: {name}')
             else:
-                train_run(cfg, root=root, approval=approval)
+                train_run(cfg, root=root, approval=approval, local_training=local_training)
         except (OSError, ValueError, RuntimeError) as exc:
             results[name] = {'status': 'failed', 'error': str(exc)}
             print(f'{name}: {exc}', file=sys.stderr, flush=True)
@@ -112,6 +114,8 @@ def main(argv=None):
     parser.add_argument('--matrix', type=Path, default=MATRIX)
     parser.add_argument('--root', type=Path, default=CHECKPOINT_ROOT)
     parser.add_argument('--approval', type=Path)
+    parser.add_argument('--local-training', action='store_true',
+                        help='run or verify a local core training queue without a team approval record')
     parser.add_argument('--variants', nargs='+', choices=VARIANTS)
     parser.add_argument('--seeds', nargs='+', type=int)
     parser.add_argument('--pilot-epochs', type=int, choices=(1, 2))
@@ -137,7 +141,8 @@ def main(argv=None):
             for name, row in plan['runs'].items():
                 print(name, row['config']['policy'], row['config_sha256'])
             return 0
-        return 0 if run_queue(configs, args.root, args.approval, verify_only=args.verify_only) else 1
+        return 0 if run_queue(configs, args.root, args.approval, verify_only=args.verify_only,
+                              local_training=args.local_training) else 1
     except (OSError, ValueError, RuntimeError) as exc:
         parser.exit(2, f'{exc}\n')
 

@@ -1,5 +1,16 @@
 # CURRENT PROJECT STATUS
 
+## RobustNet V2 training complete — 10.12.2026
+
+All 24 selected training runs finished in about 7 hours 48 minutes. Each
+completed 100 epochs and 35,200 optimizer updates. The checkpoint verifier
+passed all 24 runs, including clean-validation checkpoint selection. The
+checkpoints, histories, and verification summary are under `tmp/core-v2-task3/`.
+
+The 384-condition evaluation is estimated at 10.2 minutes, or 12.8 minutes
+with planning headroom. The estimate uses validation data. Test evaluation
+is awaiting launch confirmation. [Run plan and progress commands](v2/CORE_V2_EXPERIMENT_RUN_PLAN.md).
+
 ## RobustNet V2 local GPU pilots — 10.12.2026
 
 Four one-epoch pilots on the RTX 4060 Ti (M01, M02, M03, M08) took 49.78 seconds
